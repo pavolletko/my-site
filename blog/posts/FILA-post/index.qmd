@@ -88,8 +88,8 @@ $$\tan a_{0_j}^i = \frac{\sin t_{0_j}^i \cos \delta^i}{-\cos\Phi_0 \sin\delta^i 
 
 Koeficienty matice plánu vyčíslené pre približné hodnoty neznámych parametrov teda budú v tvare $\\$ ($j$-ty riadok / meranie)
 
-$$a_{j,1} = \frac{\partial z}{\partial\Phi} \big| _{0j} = \cos a_{0_j}^i,$$
-$$a_{j,2} = \frac{\partial z}{\partial\Lambda} \big| _{0j} = \sin a_{0_j}^i \cos\Phi_0.$$
+$$A_{j,1} = \frac{\partial z}{\partial\Phi} \big| _{0j} = \cos a_{0_j}^i,$$
+$$A_{j,2} = \frac{\partial z}{\partial\Lambda} \big| _{0j} = \sin a_{0_j}^i \cos\Phi_0.$$
 
 Následne môžeme odhadnúť neznáme parametre v štandardnom tvare (Gaussov-Markovov model)
 
