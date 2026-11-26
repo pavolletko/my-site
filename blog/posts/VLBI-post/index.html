@@ -8,7 +8,7 @@
 
 <meta name="author" content="Pavol Letko">
 <meta name="dcterms.date" content="2026-10-29">
-<meta name="description" content="Spracovanie merania z metódy VLBI, Kozmická geodézia 2, zadanie 2">
+<meta name="description" content="Určenie parametrov základnice metódou VLBI, Kozmická geodézia 2, Zadanie 2">
 
 <title>VLBI - spracovanie merania – My Site</title>
 <style>
@@ -179,7 +179,7 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="VLBI - spracovanie merania – My Site">
-<meta property="og:description" content="Spracovanie merania z metódy VLBI, Kozmická geodézia 2, zadanie 2">
+<meta property="og:description" content="Určenie parametrov základnice metódou VLBI, Kozmická geodézia 2, Zadanie 2">
 <meta property="og:site_name" content="My Site">
 </head>
 
@@ -247,7 +247,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#výpočet-okamihov-merania-v-rôznych-časových-systémoch" id="toc-výpočet-okamihov-merania-v-rôznych-časových-systémoch" class="nav-link active" data-scroll-target="#výpočet-okamihov-merania-v-rôznych-časových-systémoch"><span class="header-section-number">1</span> Výpočet okamihov merania v rôznych časových systémoch</a></li>
+  <li><a href="#prepočet-okamihov-merania-do-rôznych-časových-systémov" id="toc-prepočet-okamihov-merania-do-rôznych-časových-systémov" class="nav-link active" data-scroll-target="#prepočet-okamihov-merania-do-rôznych-časových-systémov"><span class="header-section-number">1</span> Prepočet okamihov merania do rôznych časových systémov</a></li>
   <li><a href="#interpolácia" id="toc-interpolácia" class="nav-link" data-scroll-target="#interpolácia"><span class="header-section-number">2</span> Interpolácia</a></li>
   <li><a href="#transformácia-z-konvenčného-terestrického-referenčného-systému-do-konvenčného-nebeského-referenčného-systému" id="toc-transformácia-z-konvenčného-terestrického-referenčného-systému-do-konvenčného-nebeského-referenčného-systému" class="nav-link" data-scroll-target="#transformácia-z-konvenčného-terestrického-referenčného-systému-do-konvenčného-nebeského-referenčného-systému"><span class="header-section-number">3</span> Transformácia z konvenčného terestrického referenčného systému do konvenčného nebeského referenčného systému</a></li>
   <li><a href="#systematické-korekcie" id="toc-systematické-korekcie" class="nav-link" data-scroll-target="#systematické-korekcie"><span class="header-section-number">4</span> Systematické korekcie</a>
@@ -268,7 +268,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Spracovanie merania z metódy VLBI, Kozmická geodézia 2, zadanie 2
+    Určenie parametrov základnice metódou VLBI, Kozmická geodézia 2, Zadanie 2
   </div>
 </div>
 
@@ -297,40 +297,212 @@ window.Quarto = {
 </header>
 
 
-<section id="výpočet-okamihov-merania-v-rôznych-časových-systémoch" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="výpočet-okamihov-merania-v-rôznych-časových-systémoch"><span class="header-section-number">1</span> Výpočet okamihov merania v rôznych časových systémoch</h2>
+<section id="prepočet-okamihov-merania-do-rôznych-časových-systémov" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="prepočet-okamihov-merania-do-rôznych-časových-systémov"><span class="header-section-number">1</span> Prepočet okamihov merania do rôznych časových systémov</h2>
 <p>Merané časové oneskorenie <span class="math inline">\(\tau\)</span> je registrované v časovom systéme atómových hodín danej stanice na povrchu Zeme, ktorým je systém <span class="math inline">\(UTC\)</span>. V dátovom súbore z merania sú zaznamenané okamihy registrácie príjmu signálu na hodinách stanice 1 - okamihy merania <span class="math inline">\(UTC_i\)</span>, pričom <span class="math inline">\(i = (1, 2, ... n)\)</span>. Tieto postupne vyjadríme v systéme <span class="math inline">\(UT1\)</span>, <span class="math inline">\(TT\)</span>, <span class="pop-term"><span class="math inline">\(TDB\)</span><span class="popover-card"><strong>TDB:</strong> Barycentrický dynamický čas </span></span> a v pravom greenwichskom hviezdnom čase <span class="math inline">\(S\)</span>.</p>
+<p>Pre vzťah medzi časom UT1 a UTC platí</p>
+<p><span id="eq-UT1_UTC_formula"><span class="math display">\[UT1=UTC+dUT1, \tag{1}\]</span></span></p>
+<p>pričom veličina <span class="math inline">\(dUT1\)</span> (t.j. <span class="math inline">\(UTC-UT1\)</span>) je jedným z tzv. Parametrov orientácie Zeme (EOP - Earth Orientation Parameters) a je určovaná len pomocou metódy VLBI. Hodnoty sú publikované na stránkach Medzinárodnej služby rotácie Zeme a referenčných systémov (IERS - International Earth rotation and Reference systems Service) (pridať odkaz na hodnoty - https://www.iers.org/iers/en/dataproducts/earthorientationdata/eop).</p>
+<p>Pre vzťah medzi časom <span class="math inline">\(UT1\)</span> a terestrickým časom <span class="math inline">\(TT\)</span> platí</p>
+<p><span id="eq-UT1_TT_formula"><span class="math display">\[TT = UT1 + \Delta T, \tag{2}\]</span></span></p>
+<p>pričom hodnota <span class="math inline">\(\Delta T\)</span> je publikovaná napr. na stránkach US Naval Observatory (USNO) (https://maia.usno.navy.mil/products/deltaT). (aký je vzťah medzi TT a UTC? čo reprezentujú? nie je UTC realizáciou TT? ako sa určuje hodnota <span class="math inline">\(\Delta T\)</span>?)</p>
+<p>Rovnicu (<a href="#eq-UT1_TT_formula" class="quarto-xref">2</a>) môžeme vyjadriť aj pomocou času <span class="math inline">\(UTC\)</span> ako</p>
+<p><span id="eq-UTC_TT_formula"><span class="math display">\[TT = UTC + dUT1 + \Delta T. \tag{3}\]</span></span></p>
+<p>Okamih v čase <span class="math inline">\(TDB\)</span> vypočítame na základe vzťahu</p>
+<p><span id="eq-TDB_formula"><span class="math display">\[TDB^h = (UTC + \Delta T)^h + \left[0{,}001658^s \sin\!\left(g^{rad} + 0{,}0167 \sin g\right)\right] \cdot \frac{1}{3600}, \tag{4}\]</span></span></p>
+<p>kde</p>
+<p><span id="eq-g_formula"><span class="math display">\[g^{\circ} = 357{,}528^{\circ} + 35999{,}050^{\circ} \cdot T, \qquad 0^{\circ} \le g \le 360^{\circ} \tag{5}\]</span></span></p>
+<p><span id="eq-T_formula"><span class="math display">\[T = \frac{JD^{UT1} - 0{,}5 + (UT1/24) - 2451545.0}{36525}, \tag{6}\]</span></span></p>
+<p>pričom</p>
+<p><span class="math inline">\(\qquad g\)</span> - stredná anomália Zeme (analogicky ako stredná anomália pri keplerovskom pohybe družice),<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad T\)</span> - okamih vyjadrený v juliánskych storočiach v systéme <span class="math inline">\(UT1\)</span>,<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad JD^{UT1}\)</span> - dátum vyjadrený v juliánskom dátume v systéme <span class="math inline">\(UT1\)</span>.</p>
+<p>(ako sa bude líšiť dátum merania vyjadrený v juliánskom dátume v systéme TT, UT1, hviezdnom čase?)</p>
+<p>Čas <span class="math inline">\(TDB\)</span> je odvodený na základe dynamiky telies Slnečnej sústavy, resp. obežného pohybu Zeme, preto vo vzťahu (<a href="#eq-TDB_formula" class="quarto-xref">4</a>) vystupuje poloha Zeme vo forme strednej anomálie <span class="math inline">\(g\)</span> ako lineárnej funkcie času (<a href="#eq-g_formula" class="quarto-xref">5</a>).</p>
+<p>Okamih v pravom greenwichskom hviezdnom čase vyjadríme ako</p>
+<p><span id="eq-S_formula"><span class="math display">\[S = (UT1)k+S_0+nut, \tag{7}\]</span></span></p>
+<p>kde</p>
+<p><span class="math inline">\(\qquad k\)</span> - prevodový koeficient medzi stredným slnečným a stredným hviezdnym časom,<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad S_0\)</span> - pravý greenwichský hviezdny čas o <span class="math inline">\(0^h UT1\)</span> (z ročenky),<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad nut\)</span> - zmena nutácie od <span class="math inline">\(0^h UT1\)</span> po okamih, ktorý vyjadrujeme.</p>
+<p>Na základe uvedených vzťahov môžeme prepočítať jednotlivé okamihy merania <span class="math inline">\(i\)</span> zo systému <span class="math inline">\(UTC\)</span> hodín stanice 1 do ostatných časových systémov. Predtým než však môžeme aplikovať rovnice (<a href="#eq-UT1_UTC_formula" class="quarto-xref">1</a>) - (<a href="#eq-S_formula" class="quarto-xref">7</a>), musíme poznať veličiny <span class="math inline">\(dUT1\)</span> a <span class="math inline">\(nut\)</span> k okamihom merania <span class="math inline">\(i\)</span>, pretože ich poznáme len o polnoci k danému dátumu (zo stránky IERS, resp. z ročenky). K okamihu merania ich získame interpoláciou.</p>
+<p>(Podobne budeme potrebovať poznať ďalšie veličiny a parametre k okamihom merania a budeme ich preto musieť takisto interpolovať z ročenky a stránky IERS. Keďže sú tieto veličiny udávané k rôznym okamihom v rôznych časových systémoch, museli sme v týchto systémoch vyjadriť aj naše okamihy merania pomocou rovníc <span class="math inline">\((1)\)</span>-<span class="math inline">\((7)\)</span>.)</p>
+<p>Výsledkom tohto bodu je tak nasledujúca tabuľka</p>
+<div id="tbl-nice" class="bordered quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30, 25, 50]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tab.&nbsp;1: Okamihy merania v rôznych časových systémoch.
+</figcaption>
+<div aria-describedby="tbl-nice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Okamih <span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(UTC_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(UT1_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(TT_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(TDB_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(S_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20:19:15.123</td>
+<td style="text-align: center;">20:19:15.023</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">…</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 </section>
 <section id="interpolácia" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="interpolácia"><span class="header-section-number">2</span> Interpolácia</h2>
 <p>Keďže vo výpočte vystupujú rôzne veličiny, ktoré sú v ročenkách a iných dátových zdrojoch uvedené v rôznych časových systémoch a potenciálne s rôznym časovým krokom, musíme túto skutočnosť pri interpolácii zohľadniť. V praxi to znamená, že interpolačný argument musí byť vždy vyjadrený v príslušnom časovom systéme (teda v rovnakom, v akom sú uvedené tabuľkované údaje). Keďže všetky potrebné veličiny sú uvedené s krokom jeden deň (24 hodín v danom časovom systéme), stačí použiť lineárnu interpoláciu (prvé diferencie). Prvé diferencie budú predstavovať zmenu danej veličiny za jeden deň a interpolačný argument bude vyjadrený v dňoch [<span class="math inline">\(d\)</span>]. Všeobecný interpolačný vzťah tak bude</p>
-<p><span id="eq-interp"><span class="math display">\[\Omega_i = \Omega_0 + (\Omega_1 - \Omega_0)\cdot n^{T}_i, \tag{1}\]</span></span></p>
+<p><span id="eq-interp"><span class="math display">\[\Omega_i = \Omega_0 + (\Omega_1 - \Omega_0)\cdot n^{T}_i, \tag{8}\]</span></span></p>
 <p>kde <span class="math inline">\(\Omega\)</span> označuje príslušnú veličinu / objekt, ktorý interpolujeme (napr. precesno-nutačnú maticu <span class="math inline">\(\mathbf{R}\)</span> alebo vektor barycentrickej rýchlosti Zeme <span class="math inline">\(\mathbf{E}_B\)</span>). Indexy <span class="math inline">\(0,1,i\)</span> označujú hodnotu veličiny <span class="math inline">\(\Omega\)</span> v dátume merania, v nasledujúcom dátume a v okamihu merania. <span class="math inline">\(n^T_i\)</span> označuje interpolačný argument, ktorý vyjadruje časovú odľahlosť okamihu <span class="math inline">\(i\)</span> od tabuľkového okamihu <span class="math inline">\(0\)</span> vyjadrený v časovom systéme <span class="math inline">\(T\)</span>. Na tento účel sme počítali okamihy merania v rôznych časových systémoch v predchádzajúcom kroku - teraz stačí len jednotlivé okamihy vyjadriť v dňoch a máme všetky potrebné interpolačné argumenty <span class="math inline">\(n^T_i\)</span>.</p>
+<p>Parametre <span class="math inline">\(\Omega\)</span>, ktoré je potrebné interpolovať, sú uvedené v tabuľke 2 spolu s časovým systémom a okamihom, ku ktorému sú uvedené v ročenke / stránke IERS.</p>
+<div id="tbl-nice" class="bordered quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30, 30, 30]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tab.&nbsp;2: Interpolované veličiny.
+</figcaption>
+<div aria-describedby="tbl-nice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table-bordered caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Veličina <span class="math inline">\(\Omega\)</span></th>
+<th style="text-align: center;">Okamih</th>
+<th style="text-align: center;">Časový systém</th>
+<th style="text-align: center;">Zdroj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{E}_B\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TDB\)</span></td>
+<td style="text-align: center;">Ročenka</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{\dot E}_B\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TDB\)</span></td>
+<td style="text-align: center;">Ročenka</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(\mathbf{R}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TT\)</span></td>
+<td style="text-align: center;">Ročenka</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(x_p\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TT\)</span></td>
+<td style="text-align: center;">IERS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(y_p\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TT\)</span></td>
+<td style="text-align: center;">IERS</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(dUT1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(TT\)</span></td>
+<td style="text-align: center;">IERS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(nut\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0^h\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(UT1\)</span></td>
+<td style="text-align: center;">Ročenka</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Najväčším problémom je interpolácia parametra <span class="math inline">\(dUT1\)</span>, ktorý je potrebný na výpočet časov v systéme <span class="math inline">\(TT\)</span> a <span class="math inline">\(UT1\)</span> a teda všetkých ostatných veličín (tieto časy vystupujú ako interpolačný argument pri takmer všetkých veličinách).</p>
+<p>Aplikujúc rovnicu (<a href="#eq-interp" class="quarto-xref">8</a>), kde veličinou <span class="math inline">\(\Omega\)</span> bude <span class="math inline">\(dUT1\)</span> dostaneme</p>
+<p><span id="eq-dut1_interp"><span class="math display">\[dUT1_i = dUT1_0 + (dUT1_1 - dUT1_0)n^{TT}_i. \tag{9}\]</span></span></p>
+<p>Potrebujeme teda interpolovať parameter <span class="math inline">\(dUT1\)</span>, ktorý potrebujeme poznať k okamihu merania <span class="math inline">\(i\)</span>. Zo stránky IERS tento parameter poznáme pre každý deň o polnoci v čase <span class="math inline">\(TT\)</span>. Interpolačný argument <span class="math inline">\(n_i^{TT}\)</span>, ktorý vyjadruje časovú odľahlosť okamihu, ku ktorému potrebujeme vypočítať <span class="math inline">\(dUT1\)</span> (okamih <span class="math inline">\(i\)</span>-teho merania) od okamihu, ku ktorému hodnotu tohto parametra poznáme (teda <span class="math inline">\(0^h TT\)</span> v dátume merania), preto potrebujeme mať tiež v čase <span class="math inline">\(TT\)</span>, takže platí</p>
+<p><span class="math display">\[n^{TT}_i = (TT_i - (0^h TT))/24 = TT_i/24=\]</span> <span id="eq-nTT"><span class="math display">\[= (UTC_i + dUT1_i + \Delta T)/24. \tag{10}\]</span></span></p>
+<p>Z rovníc (<a href="#eq-dut1_interp" class="quarto-xref">9</a>) a (<a href="#eq-nTT" class="quarto-xref">10</a>) vidíme, že na výpočet <span class="math inline">\(dUT1_i\)</span> potrebujeme poznať čas <span class="math inline">\({TT}_i\)</span>. Na výpočet času <span class="math inline">\(TT_i\)</span> ale potrebujeme poznať práve neznámy parameter <span class="math inline">\(dUT1_i\)</span>. Preto sa výpočet musí vykonať iteračne v dvoch krokoch.</p>
+<p>Najprv vypočítame približné časy <span class="math inline">\(TT'_i\)</span> pomocou známej hodnoty <span class="math inline">\(dUT1_0\)</span> o polnoci v danom dátume (zo stránky IERS)</p>
+<p><span class="math display">\[TT_i'=(UTC_i + dUT1_0 + \Delta T),\]</span></p>
+<p>a z nich približné interpolačné argumenty <span class="math inline">\(n^{TT'}_i\)</span></p>
+<p><span class="math display">\[n^{TT'}_i = TT'_i/24.\]</span></p>
+<p>Tieto približné interpolačné argumenty následne použijeme na interpoláciu <span class="math inline">\(dUT1_i\)</span> pomocou rovnice (<a href="#eq-dut1_interp" class="quarto-xref">9</a>) a následný výpočet časov <span class="math inline">\(TT_i\)</span>, resp.</p>
+<p><span class="math display">\[dUT1_i = dUT1_0 + (dUT1_1 - dUT1_0)n^{TT'}_i.\]</span></p>
 </section>
 <section id="transformácia-z-konvenčného-terestrického-referenčného-systému-do-konvenčného-nebeského-referenčného-systému" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="transformácia-z-konvenčného-terestrického-referenčného-systému-do-konvenčného-nebeského-referenčného-systému"><span class="header-section-number">3</span> Transformácia z konvenčného terestrického referenčného systému do konvenčného nebeského referenčného systému</h2>
-<p>Jednotlivé matice v matici <span class="math inline">\(\mathbf{Q}\)</span>:</p>
-<p><span id="eq-XY"><span class="math display">\[\mathbf{Y} =
+<p>Transformácia sa vykoná pomocou matice <span class="math inline">\(\mathbf{Q}\)</span>, pre ktorú platí:</p>
+<p><span id="eq-Q"><span class="math display">\[\mathbf{Q}=\mathbf{R}^{-1}\mathbf{U}\mathbf{XY}. \tag{11}\]</span></span></p>
+<p>Jednotlivé matice v matici <span class="math inline">\(\mathbf{Q}\)</span>, ktorá transformuje konvenčný terestrický referenčný systém (v tomto prípade ITRS) na konvenčný nebeský referenčný systém (v tomto prípade GCRS):</p>
+<p><span id="eq-XY"><span class="math display">\[\mathbf{Y} = \mathbf{R}_y(x_p)=
 \begin{pmatrix}
 1 &amp; 0 &amp; 0 \\
 0 &amp; \cos y_p &amp; -\sin y_p \\
 0 &amp; \sin y_p &amp; \cos y_p
 \end{pmatrix},
 \qquad
-\mathbf{X} =
+\mathbf{X} = \mathbf{R}_x(y_p)=
 \begin{pmatrix}
 \cos x_p &amp; 0 &amp; -\sin x_p \\
 0 &amp; 1 &amp; 0 \\
 \sin x_p &amp; 0 &amp; \cos x_p
-\end{pmatrix}, \tag{2}\]</span></span></p>
+\end{pmatrix}, \tag{12}\]</span></span></p>
 <p><span id="eq-U"><span class="math display">\[\mathbf{U} = \mathbf{R}_z(-S) =
 \begin{pmatrix}
 \cos S &amp; -\sin S &amp; 0 \\
 \sin S &amp; \cos S &amp; 0 \\
 0 &amp; 0 &amp; 1
-\end{pmatrix}, \tag{3}\]</span></span></p>
-<p>V rovnici (<a href="#eq-XY" class="quarto-xref">2</a>) je vidieť…</p>
-<p>pričom inverznú precesno-nutačnú maticu <span class="math inline">\(\mathbf{R}^{-1}\)</span> dostaneme na základe vlastnosti <strong>ortogonality</strong> rotačnej matice, takže <span class="math inline">\(\mathbf{R}^{-1}\)</span> = <span class="quiz-blank"><span class="math inline">\(\mathbf{R}^T\)</span></span>.</p>
+\end{pmatrix}, \tag{13}\]</span></span></p>
+<p>V rovnici (<a href="#eq-XY" class="quarto-xref">12</a>) je vidieť…</p>
+<p>pričom inverznú precesno-nutačnú maticu <span class="math inline">\(\mathbf{R}^{-1}\)</span> dostaneme na základe vlastnosti <strong>ortogonality</strong> rotačnej matice, takže <span class="math inline">\(\mathbf{R}^{-1}\)</span> = <span class="quiz-blank"><span class="math inline">\(\mathbf{R}^T\)</span></span>. Maticu <span class="math inline">\(\mathbf{R}\)</span> získame z ročenky interpoláciou k okamihu merania <span class="math inline">\(i\)</span> a je funkciou klasických precesných a nutačných parametrov / uhlov - <span class="math inline">\(\zeta, \theta, z, \Delta\psi,\Delta\epsilon\)</span>,</p>
+<p>kde <span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad \Delta\psi\)</span> - nutácia v dĺžke,<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad \Delta\epsilon\)</span> - nutácia v sklone.</p>
 <p>Matica <span class="math inline">\(\mathbf{Q}\)</span> musí byť známa vždy k okamihu daného pozorovania <span class="math inline">\(i\)</span>, preto jednotlivé matice musíme k tomuto okamihu vypočítať, resp. interpolovať. Vo výsledku tak dostaneme <span class="math inline">\(n\)</span> matíc <span class="math inline">\(\mathbf{Q}_i\)</span>, pre ktoré platí <span class="math display">\[\mathbf{Q}_i = \mathbf{R}^{-1}_i\mathbf{U}_i\mathbf{X}_i\mathbf{Y}_i ,\qquad (i = 1, 2, \dots n).\]</span></p>
 </section>
 <section id="systematické-korekcie" class="level2" data-number="4">
@@ -360,12 +532,12 @@ trop_{ij} &amp;= \frac{155{,}2 \cdot 10^{-7}\,\dfrac{p_{ij}}{T_{ij}}\left[40136 
 &amp; \\
 &amp;\quad+ \frac{155{,}2 \cdot 10^{-7}\,\dfrac{4810\,e_{ij}}{T_{ij}^2} \cdot 11000}{\sin\sqrt{(90^{\circ} - z_{ij})^2 + (1{,}5^{\circ})^2}},
 \end{split}
-\tag{4}\]</span></span></p>
-<p>kde <span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(p_{ij}\)</span> - tlak na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span> v [<span class="math inline">\(hPa\)</span>], <span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(T_{ij}\)</span> - absolútna teplota na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ K\)</span>], pričom <span class="math inline">\(\\\)</span> <span id="eq-T"><span class="math display">\[T_{ij} = t_{ij} + 273,16^{\circ}C, \tag{5}\]</span></span><span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(t_{ij}\)</span> - teplota na stanici <span class="math inline">\(j\)</span> v okamihu <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ C\)</span>], <span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(e_{ij}\)</span> - relatívna vlhkosť vzduchu na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span>, pričom <span class="math inline">\(\\\)</span> <span id="eq-e"><span class="math display">\[e_{ij} = 6{,}107 \frac{f_{ij}}{100}10^\frac{7,6326\cdot t_{ij}}{241,9+t_{ij}}, \tag{6}\]</span></span> <span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(f_{ij}\)</span> - absolútna vlhkosť vzduchu v [%],<span class="math inline">\(\\\)</span> <span class="math inline">\(\quad\)</span> <span class="math inline">\(z_{ij}\)</span> - zenitová vzdialenosť zo stanice <span class="math inline">\(j\)</span> na kvazar <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ\)</span>].</p>
+\tag{14}\]</span></span></p>
+<p>kde <span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(p_{ij}\)</span> - tlak na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span> v [<span class="math inline">\(hPa\)</span>], <span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(T_{ij}\)</span> - absolútna teplota na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ K\)</span>], pričom <span class="math inline">\(\\\)</span> <span id="eq-T"><span class="math display">\[T_{ij} = t_{ij} + 273,16^{\circ}C, \tag{15}\]</span></span><span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(t_{ij}\)</span> - teplota na stanici <span class="math inline">\(j\)</span> v okamihu <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ C\)</span>], <span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(e_{ij}\)</span> - relatívna vlhkosť vzduchu na stanici <span class="math inline">\(j\)</span> v okamihu merania <span class="math inline">\(i\)</span>, pričom <span class="math inline">\(\\\)</span> <span id="eq-e"><span class="math display">\[e_{ij} = 6{,}107 \frac{f_{ij}}{100}10^\frac{7,6326\cdot t_{ij}}{241,9+t_{ij}}, \tag{16}\]</span></span> <span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(f_{ij}\)</span> - absolútna vlhkosť vzduchu v [%],<span class="math inline">\(\\\)</span> <span class="math inline">\(\qquad\)</span> <span class="math inline">\(z_{ij}\)</span> - zenitová vzdialenosť zo stanice <span class="math inline">\(j\)</span> na kvazar <span class="math inline">\(i\)</span> v [<span class="math inline">\(^\circ\)</span>].</p>
 <p>Zenitová vzdialenosť <span class="math inline">\(z_{ij}\)</span> sa vypočíta štandardne pomocou kosínovej vety pre stranu v nautickom trojuholníku, kde namiesto hviezdy vystupuje kvazar Q a teda jeho rovníkové súradnice:</p>
-<p><span id="eq-z"><span class="math display">\[\cos z_{ij} = \sin\Phi_j \sin\delta_i + \cos\Phi_j \cos\delta_i \cos t_{ij}, \tag{7}\]</span></span></p>
+<p><span id="eq-z"><span class="math display">\[\cos z_{ij} = \sin\Phi_j \sin\delta_i + \cos\Phi_j \cos\delta_i \cos t_{ij}, \tag{17}\]</span></span></p>
 <p>pričom pre hodinový uhol <span class="math inline">\(t_{ij}\)</span> platí známy vzťah</p>
-<p><span id="eq-t"><span class="math display">\[t_{ij} = s_i - \alpha_j = S_i + \Lambda_j - \alpha_i, \qquad 0 \le t_{ij} \le 24^{\mathrm{h}}. \tag{8}\]</span></span></p>
+<p><span id="eq-t"><span class="math display">\[t_{ij} = s_i - \alpha_j = S_i + \Lambda_j - \alpha_i, \qquad 0 \le t_{ij} \le 24^{\mathrm{h}}. \tag{18}\]</span></span></p>
 <p>Zemepisné súradnice stanoviska <span class="math inline">\(\Phi_j\)</span>, <span class="math inline">\(\Lambda_j\)</span> získame konverziou zadaných priestorových karteziánskych súradníc príslušného stanoviska v systéme ITRS.</p>
 <p><abbr title="European Organization for Nuclear Research">CERN</abbr></p>
 
