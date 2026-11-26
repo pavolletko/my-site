@@ -4,12 +4,80 @@ author: "Pavol Letko"
 date: 2026-10-29
 number-sections: true
 toc: true
-description: Spracovanie merania z metódy VLBI, Kozmická geodézia 2, zadanie 2
+description: Určenie parametrov základnice metódou VLBI, Kozmická geodézia 2, Zadanie 2
+
+format:
+  html:
+    crossref:
+      tbl-title: "Tab."    # caption + references read "Tab."
+      fig-title: "Display"    # likewise for figures if desired
+      eq-title: "Eq."         # equations, for that matter
 ---
-## Výpočet okamihov merania v rôznych časových systémoch
+## Prepočet okamihov merania do rôznych časových systémov
 
 Merané časové oneskorenie $\tau$ je registrované v časovom systéme atómových hodín danej stanice na povrchu Zeme, ktorým je systém $UTC$. V dátovom súbore z merania sú zaznamenané okamihy registrácie príjmu signálu na hodinách stanice 1 - okamihy merania $UTC_i$, pričom $i = (1, 2, ... n)$. Tieto postupne vyjadríme v systéme $UT1$, $TT$, <span class="pop-term">$TDB$<span class="popover-card"><strong>TDB:</strong> Barycentrický dynamický čas
 </span></span> a v pravom greenwichskom hviezdnom čase $S$.
+
+Pre vzťah medzi časom UT1 a UTC platí
+
+$$UT1=UTC+dUT1,$${#eq-UT1_UTC_formula}
+
+pričom veličina $dUT1$ (t.j. $UTC-UT1$) je jedným z tzv. Parametrov orientácie Zeme (EOP - Earth Orientation Parameters) a je určovaná len pomocou metódy VLBI. Hodnoty sú publikované na stránkach Medzinárodnej služby rotácie Zeme a referenčných systémov (IERS - International Earth rotation and Reference systems Service) (pridať odkaz na hodnoty - https://www.iers.org/iers/en/dataproducts/earthorientationdata/eop). 
+
+Pre vzťah medzi časom $UT1$ a terestrickým časom $TT$ platí
+
+$$TT = UT1 + \Delta T,$${#eq-UT1_TT_formula}
+
+pričom hodnota $\Delta T$ je publikovaná napr. na stránkach US Naval Observatory (USNO) (https://maia.usno.navy.mil/products/deltaT). (aký je vzťah medzi TT a UTC? čo reprezentujú? nie je UTC realizáciou TT? ako sa určuje hodnota $\Delta T$?)
+
+Rovnicu ([-@eq-UT1_TT_formula]) môžeme vyjadriť aj pomocou času $UTC$ ako
+
+$$TT = UTC + dUT1 + \Delta T.$$ {#eq-UTC_TT_formula}
+
+Okamih v čase $TDB$ vypočítame na základe vzťahu
+
+$$TDB^h = (UTC + \Delta T)^h + \left[0{,}001658^s \sin\!\left(g^{rad} + 0{,}0167 \sin g\right)\right] \cdot \frac{1}{3600},$${#eq-TDB_formula}
+
+kde
+
+$$g^{\circ} = 357{,}528^{\circ} + 35999{,}050^{\circ} \cdot T, \qquad 0^{\circ} \le g \le 360^{\circ}$${#eq-g_formula}
+
+$$T = \frac{JD^{UT1} - 0{,}5 + (UT1/24) - 2451545.0}{36525},$${#eq-T_formula}
+
+pričom
+
+$\qquad g$ - stredná anomália Zeme (analogicky ako stredná anomália pri keplerovskom pohybe družice),$\\$
+$\qquad T$ - okamih vyjadrený v juliánskych storočiach v systéme $UT1$,$\\$
+$\qquad JD^{UT1}$ - dátum vyjadrený v juliánskom dátume v systéme $UT1$.
+
+(ako sa bude líšiť dátum merania vyjadrený v juliánskom dátume v systéme TT, UT1, hviezdnom čase?)
+
+Čas $TDB$ je odvodený na základe dynamiky telies Slnečnej sústavy, resp. obežného pohybu Zeme, preto vo vzťahu ([-@eq-TDB_formula]) vystupuje poloha Zeme vo forme strednej anomálie $g$ ako lineárnej funkcie času ([-@eq-g_formula]).  
+
+Okamih v pravom greenwichskom hviezdnom čase vyjadríme ako
+
+$$S = (UT1)k+S_0+nut,$${#eq-S_formula}
+
+kde
+
+$\qquad k$ - prevodový koeficient medzi stredným slnečným a stredným hviezdnym časom,$\\$
+$\qquad S_0$ - pravý greenwichský hviezdny čas o $0^h UT1$ (z ročenky),$\\$
+$\qquad nut$ - zmena nutácie od $0^h UT1$ po okamih, ktorý vyjadrujeme.
+
+Na základe uvedených vzťahov môžeme prepočítať jednotlivé okamihy merania $i$ zo systému $UTC$ hodín stanice 1 do ostatných časových systémov. Predtým než však môžeme aplikovať rovnice ([-@eq-UT1_UTC_formula]) - ([-@eq-S_formula]), musíme poznať veličiny $dUT1$ a $nut$ k okamihom merania $i$, pretože ich poznáme len o polnoci k danému dátumu (zo stránky IERS, resp. z ročenky). K okamihu merania ich získame interpoláciou.
+
+(Podobne budeme potrebovať poznať ďalšie veličiny a parametre k okamihom merania a budeme ich preto musieť takisto interpolovať z ročenky a stránky IERS. Keďže sú tieto veličiny udávané k rôznym okamihom v rôznych časových systémoch, museli sme v týchto systémoch vyjadriť aj naše okamihy merania pomocou rovníc $(1)$-$(7)$.)
+
+Výsledkom tohto bodu je tak nasledujúca tabuľka
+
+::: {#tbl-nice tbl-cap="Okamihy merania v rôznych časových systémoch." tbl-colwidths="[30, 25, 50]" .bordered}
+| Okamih $i$ | $UTC_i$ | $UT1_i$ |$TT_i$ |$TDB_i$ |$S_i$ |
+|:-------:|:---------:|:-----------:|:---------:|:---------:|:---------:|
+| 1       | 20:19:15.123 | 20:19:15.023 |
+| 2       |  
+| ...     |
+| 10      | 
+::: 
 
 ## Interpolácia
 
@@ -19,19 +87,62 @@ $$\Omega_i = \Omega_0 + (\Omega_1 - \Omega_0)\cdot n^{T}_i,$$ {#eq-interp}
 
 kde $\Omega$ označuje príslušnú veličinu / objekt, ktorý interpolujeme (napr. precesno-nutačnú maticu $\mathbf{R}$ alebo vektor barycentrickej rýchlosti Zeme $\mathbf{E}_B$). Indexy $0,1,i$ označujú hodnotu veličiny $\Omega$ v dátume merania, v nasledujúcom dátume a v okamihu merania. $n^T_i$ označuje interpolačný argument, ktorý vyjadruje časovú odľahlosť okamihu $i$ od tabuľkového okamihu $0$ vyjadrený v časovom systéme $T$. Na tento účel sme počítali okamihy merania v rôznych časových systémoch v predchádzajúcom kroku - teraz stačí len jednotlivé okamihy vyjadriť v dňoch a máme všetky potrebné interpolačné argumenty $n^T_i$.
 
+Parametre $\Omega$, ktoré je potrebné interpolovať, sú uvedené v tabuľke 2 spolu s časovým systémom a okamihom, ku ktorému sú uvedené v ročenke / stránke IERS.
+
+::: {#tbl-nice tbl-cap="Interpolované veličiny." tbl-colwidths="[30, 30, 30]" .bordered}
+| Veličina $\Omega$ | Okamih | Časový systém | Zdroj|
+|:-------:|:---------:|:-----------:|:-----------:|
+| $\mathbf{E}_B$       | $0^h$ | $TDB$ |Ročenka|
+| $\mathbf{\dot E}_B$  | $0^h$ | $TDB$ |Ročenka|  
+| $\mathbf{R}$         | $0^h$ | $TT$ | Ročenka|
+| $x_p$| $0^h$ | $TT$ | IERS|
+| $y_p$ | $0^h$ | $TT$ | IERS|
+| $dUT1$ | $0^h$ | $TT$ | IERS|
+| $nut$ | $0^h$ | $UT1$ | Ročenka|
+::: 
+
+Najväčším problémom je interpolácia parametra $dUT1$, ktorý je potrebný na výpočet časov v systéme $TT$ a $UT1$ a teda všetkých ostatných veličín (tieto časy vystupujú ako interpolačný argument pri takmer všetkých veličinách).
+
+Aplikujúc rovnicu ([-@eq-interp]), kde veličinou $\Omega$ bude $dUT1$ dostaneme
+
+$$dUT1_i = dUT1_0 + (dUT1_1 - dUT1_0)n^{TT}_i.$${#eq-dut1_interp}
+
+Potrebujeme teda interpolovať parameter $dUT1$, ktorý potrebujeme poznať k okamihu merania $i$. Zo stránky IERS tento parameter poznáme pre každý deň o polnoci v čase $TT$. Interpolačný argument $n_i^{TT}$, ktorý vyjadruje časovú odľahlosť okamihu, ku ktorému potrebujeme vypočítať $dUT1$ (okamih $i$-teho merania) od okamihu, ku ktorému hodnotu tohto parametra poznáme (teda $0^h TT$ v dátume merania), preto potrebujeme mať tiež v čase $TT$, takže platí
+
+$$n^{TT}_i = (TT_i - (0^h TT))/24 = TT_i/24=$$
+$$= (UTC_i + dUT1_i + \Delta T)/24.$${#eq-nTT}
+
+Z rovníc ([-@eq-dut1_interp]) a ([-@eq-nTT]) vidíme, že na výpočet $dUT1_i$ potrebujeme poznať čas ${TT}_i$. Na výpočet času $TT_i$ ale potrebujeme poznať práve neznámy parameter $dUT1_i$. Preto sa výpočet musí vykonať iteračne v dvoch krokoch.
+
+Najprv vypočítame približné časy $TT'_i$ pomocou známej hodnoty $dUT1_0$ o polnoci v danom dátume (zo stránky IERS)
+
+$$TT_i'=(UTC_i + dUT1_0 + \Delta T),$$
+
+a z nich približné interpolačné argumenty $n^{TT'}_i$
+
+$$n^{TT'}_i = TT'_i/24.$$
+
+Tieto približné interpolačné argumenty následne použijeme na interpoláciu $dUT1_i$ pomocou rovnice ([-@eq-dut1_interp]) a následný výpočet časov $TT_i$, resp. 
+
+$$dUT1_i = dUT1_0 + (dUT1_1 - dUT1_0)n^{TT'}_i.$$
+
 
 ## Transformácia z konvenčného terestrického referenčného systému do konvenčného nebeského referenčného systému
 
-Jednotlivé matice v matici $\mathbf{Q}$:
+Transformácia sa vykoná pomocou matice $\mathbf{Q}$, pre ktorú platí:
 
-$$\mathbf{Y} =
+$$\mathbf{Q}=\mathbf{R}^{-1}\mathbf{U}\mathbf{XY}.$$ {#eq-Q}
+
+Jednotlivé matice v matici $\mathbf{Q}$, ktorá transformuje konvenčný terestrický referenčný systém (v tomto prípade ITRS) na konvenčný nebeský referenčný systém (v tomto prípade GCRS):
+
+$$\mathbf{Y} = \mathbf{R}_y(x_p)=
 \begin{pmatrix}
 1 & 0 & 0 \\
 0 & \cos y_p & -\sin y_p \\
 0 & \sin y_p & \cos y_p
 \end{pmatrix},
 \qquad
-\mathbf{X} =
+\mathbf{X} = \mathbf{R}_x(y_p)=
 \begin{pmatrix}
 \cos x_p & 0 & -\sin x_p \\
 0 & 1 & 0 \\
@@ -47,7 +158,11 @@ $$\mathbf{U} = \mathbf{R}_z(-S) =
 
 V rovnici ([-@eq-XY]) je vidieť...
 
-pričom inverznú precesno-nutačnú maticu $\mathbf{R}^{-1}$ dostaneme na základe vlastnosti **ortogonality** rotačnej matice, takže $\mathbf{R}^{-1}$ = <span class="quiz-blank">$\mathbf{R}^T$</span>.
+pričom inverznú precesno-nutačnú maticu $\mathbf{R}^{-1}$ dostaneme na základe vlastnosti **ortogonality** rotačnej matice, takže $\mathbf{R}^{-1}$ = <span class="quiz-blank">$\mathbf{R}^T$</span>. Maticu $\mathbf{R}$ získame z ročenky interpoláciou k okamihu merania $i$ a je funkciou klasických precesných a nutačných parametrov / uhlov - $\zeta, \theta, z, \Delta\psi,\Delta\epsilon$, 
+
+kde $\\$
+$\qquad \Delta\psi$ - nutácia v dĺžke,$\\$
+$\qquad \Delta\epsilon$ - nutácia v sklone.
 
 Matica $\mathbf{Q}$ musí byť známa vždy k okamihu daného pozorovania $i$, preto jednotlivé matice musíme k tomuto okamihu vypočítať, resp. interpolovať. Vo výsledku tak dostaneme $n$ matíc $\mathbf{Q}_i$, pre ktoré platí
 $$\mathbf{Q}_i = \mathbf{R}^{-1}_i\mathbf{U}_i\mathbf{X}_i\mathbf{Y}_i ,\qquad (i = 1, 2, \dots n).$$
@@ -77,14 +192,14 @@ trop_{ij} &= \frac{155{,}2 \cdot 10^{-7}\,\dfrac{p_{ij}}{T_{ij}}\left[40136 + 14
 $$ {#eq-trop}
 
 kde $\\$
-    $\quad$ $p_{ij}$ - tlak na stanici $j$ v okamihu merania $i$ v [$hPa$], $\\$
-    $\quad$ $T_{ij}$ - absolútna teplota na stanici $j$ v okamihu merania $i$ v [$^\circ K$], pričom $\\$
+    $\qquad$ $p_{ij}$ - tlak na stanici $j$ v okamihu merania $i$ v [$hPa$], $\\$
+    $\qquad$ $T_{ij}$ - absolútna teplota na stanici $j$ v okamihu merania $i$ v [$^\circ K$], pričom $\\$
     $$T_{ij} = t_{ij} + 273,16^{\circ}C,$$ {#eq-T}$\\$
-    $\quad$ $t_{ij}$ - teplota na stanici $j$ v okamihu $i$ v [$^\circ C$], $\\$
-    $\quad$ $e_{ij}$ - relatívna vlhkosť vzduchu na stanici $j$ v okamihu merania $i$, pričom $\\$
+    $\qquad$ $t_{ij}$ - teplota na stanici $j$ v okamihu $i$ v [$^\circ C$], $\\$
+    $\qquad$ $e_{ij}$ - relatívna vlhkosť vzduchu na stanici $j$ v okamihu merania $i$, pričom $\\$
     $$e_{ij} = 6{,}107 \frac{f_{ij}}{100}10^\frac{7,6326\cdot t_{ij}}{241,9+t_{ij}},$$ {#eq-e} $\\$
-    $\quad$ $f_{ij}$ - absolútna vlhkosť vzduchu v [%],$\\$
-    $\quad$ $z_{ij}$ - zenitová vzdialenosť zo stanice $j$ na kvazar $i$ v [$^\circ$].
+    $\qquad$ $f_{ij}$ - absolútna vlhkosť vzduchu v [%],$\\$
+    $\qquad$ $z_{ij}$ - zenitová vzdialenosť zo stanice $j$ na kvazar $i$ v [$^\circ$].
 
 Zenitová vzdialenosť $z_{ij}$ sa vypočíta štandardne pomocou kosínovej vety pre stranu  v nautickom trojuholníku, kde namiesto hviezdy vystupuje kvazar Q a teda jeho rovníkové súradnice:
 
