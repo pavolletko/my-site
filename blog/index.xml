@@ -10,7 +10,100 @@
 <atom:link href="https://pavolletko.github.io/my-site/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Wed, 28 Oct 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 26 Nov 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Súčasné určenie astronomickej zemepisnej šírky a dĺžky</title>
+  <dc:creator>Pavol Letko</dc:creator>
+  <link>https://pavolletko.github.io/my-site/blog/posts/FILA-post/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model" class="level2">
+<h2 class="anchored" data-anchor-id="odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model">Odhad vyrovnaných astronomických súradníc - druhý lineárny model</h2>
+<p>Štatistický model má tvar (pre jedno meranie <img src="https://latex.codecogs.com/png.latex?j">):</p>
+<p><img src="https://latex.codecogs.com/png.latex?z_j%20+%20v_j%20=%20z_%7B0_j%7D%20+%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D%5CDelta%5Chat%5CPhi%20+%0A%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D%5CDelta%5Chat%5CLambda,"></p>
+<p>resp. pre opravu <img src="https://latex.codecogs.com/png.latex?v_j"></p>
+<p><img src="https://latex.codecogs.com/png.latex?v_j%20=%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D%5CDelta%5Chat%5CPhi%20+%0A%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D%5CDelta%5Chat%5CLambda%20-%20(z_j%20-%20%20z_%7B0_j%7D),"></p>
+<p>kde <img src="https://latex.codecogs.com/png.latex?z_j"> a <img src="https://latex.codecogs.com/png.latex?z_%7B0_j%7D"> sú realizácie náhodného vektora meraní [zenitovej vzdialenosti], resp. približná hodnota meranej zenitovej vzdialenosti vyplývajúca z modelu merania (určujúcej rovnice vyčíslenej pre približné hodnoty neznámych parametrov <img src="https://latex.codecogs.com/png.latex?%5CPhi_0"> a <img src="https://latex.codecogs.com/png.latex?%5CLambda_0">). Člen <img src="https://latex.codecogs.com/png.latex?z_j%20-%20z_%7B0_j%7D"> je redukované meranie <img src="https://latex.codecogs.com/png.latex?y_j">.</p>
+<p>Určujúca rovnica vyplýva z nautického trojuholníka - kosínusová veta pre stranu:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%20z%20=%20%5Csin%5CPhi%20%5Csin%5Cdelta%20+%20%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t,"></p>
+<p>ktorá vyčíslená pre približné hodnoty parametrov, okamih merania <img src="https://latex.codecogs.com/png.latex?j"> a interpolované rovníkové súradnice <img src="https://latex.codecogs.com/png.latex?%5C%5C"> (<img src="https://latex.codecogs.com/png.latex?%5Cdelta%5Ei">, <img src="https://latex.codecogs.com/png.latex?%5Calpha%5Ei">) hviezdy <img src="https://latex.codecogs.com/png.latex?i"> (počítané pre stred časového intervalu <img src="https://latex.codecogs.com/png.latex?T_%7Bstr%7D%5Ei">, počas ktorého bola hviezda <img src="https://latex.codecogs.com/png.latex?i"> meraná)</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%20z_%7B0_j%7D%20=%20%5Csin%5CPhi_0%20%5Csin%5Cdelta%5Ei%20+%20%5Ccos%5CPhi_0%20%5Ccos%5Cdelta%5Ei%20%5Ccos%20t_%7B0_j%7D%5Ei,"></p>
+<p>pričom pre približnú hodnotu hodinového uhla <img src="https://latex.codecogs.com/png.latex?t_%7B0_j%7D%5Ei"> platí</p>
+<p><img src="https://latex.codecogs.com/png.latex?t_%7B0_j%7D%5Ei=S_j+%5CLambda_0-%5Calpha%5Ei."></p>
+<p>Greenwichský pravý hviezdny čas vyjadruje okamih merania (transformáciou z časového systému <img src="https://latex.codecogs.com/png.latex?UT1">)</p>
+<p><img src="https://latex.codecogs.com/png.latex?S_j%20=%20(T_j%5E%7BUTC%7D-2%5Eh+DUT1)k%20+%20S_0,"></p>
+<p>kde <img src="https://latex.codecogs.com/png.latex?T_j%5E%7BUTC%7D"> je okamih merania v systéme <img src="https://latex.codecogs.com/png.latex?UTC"> (výsledok priemerovania a opravy o korekciu pracovných hodín).</p>
+<p>Približné súradnice stanoviska <img src="https://latex.codecogs.com/png.latex?%5CPhi_0"> a <img src="https://latex.codecogs.com/png.latex?%5CLambda_0"> sú rovné elipsoidickým súradniciam získaným z merania GNSS RTK na stanovisku.</p>
+<p>Na vyjadrenie opravy <img src="https://latex.codecogs.com/png.latex?v_j"> a odhad parametrov <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5CDelta%5Chat%5CTheta%7D=%5C%7B%5CDelta%5Chat%5CPhi,%5CDelta%5Chat%5CLambda%5C%7D"> potrebujeme poznať koeficienty matice plánu <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20A">, t.j. parciálne derivácie <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D"> a <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D"> vyčíslené pre okamih merania <img src="https://latex.codecogs.com/png.latex?j">, zodpovedajúcu hviezdu <img src="https://latex.codecogs.com/png.latex?i"> a približné hodnoty neznámych parametrov <img src="https://latex.codecogs.com/png.latex?%5CPhi_0">,<img src="https://latex.codecogs.com/png.latex?%5CLambda_0">.</p>
+<p>Keďže v určujúcej rovnici nevystupuje zenitová vzdialenosť priamo ako funkcia neznámych parametrov, ale samotná je vo vnútri funkcie <img src="https://latex.codecogs.com/png.latex?%5Ccos">, máme dve možnosti. Buď <img src="https://latex.codecogs.com/png.latex?z"> vyjadríme ako funkciu <img src="https://latex.codecogs.com/png.latex?%5Carccos"> a budeme derivovať priamo, alebo využijeme implicitnú deriváciu určujúcej rovnice</p>
+<p><img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20(%5Ccos%5CPhi%20%5Csin%5Cdelta)%5Cmathrm%7Bd%7D%5CPhi%20-%20(%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%5Cmathrm%7Bd%7D%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20(%5Ccos%5CPhi%20%5Csin%5Cdelta%20-%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%5Cmathrm%7Bd%7D%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CPhi%7D=%5Cfrac%7B(%5Ccos%5CPhi%20%5Csin%5Cdelta%20-%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%7D%7B-%5Csin%20z%7D."></p>
+<p>Poslednú rovnicu upravíme tak, aby neobsahovala zenitovú vzdialenosť (v parciálnych deriváciach na pravej strane rovnice XY by nemala vystupovať meraná veličina, ale len určované neznáme parametre, resp. ostatné ‘určiteľné’ veličiny). Využijeme na to opäť nautický trojuholník, konkrétne sínusovo-kosínusovú vetu pre stranu <img src="https://latex.codecogs.com/png.latex?z"> a priľahlý uhol <img src="https://latex.codecogs.com/png.latex?180-a"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Csin%20z%20%5Ccos%20(180-a)=%5Ccos%20(90-%5Cdelta)%20%5Csin%20(90-%5CPhi)%20-%20%5Csin%20(90-%5Cdelta)%20%5Ccos%20(90-%5CPhi)%20%5Ccos%20t,"> <img src="https://latex.codecogs.com/png.latex?%5Csin%20z%20%5Ccos%20a%20=%20-%5Csin%20%5Cdelta%20%5Ccos%20%5CPhi%20+%20%5Ccos%20%5Cdelta%20%5Csin%20%5CPhi%20%5Ccos%20t"></p>
+<p>Po dosadení do vzťahu pre <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Bd%7Dz/%5Cmathrm%7Bd%7D%5CPhi"> dostaneme</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CPhi%7D=%5Ccos%20a."></p>
+<p>Podobne postupujeme aj pri vyjadrení druhého koeficientu</p>
+<p><img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20-%20(%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Csin%20t)%5Cmathrm%7Bd%7D%5CLambda."> <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CLambda%7D=%5Cfrac%7B%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Csin%20t%7D%7B%5Csin%20z%7D."></p>
+<p>Na úpravu (z rovnakých príčin ako pri prvom koeficiente) využijeme opäť nautický trojuholník, konkrétne sínusovú vetu pre stranu <img src="https://latex.codecogs.com/png.latex?z"> a priľahlý uhol <img src="https://latex.codecogs.com/png.latex?180-a"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Csin%20(180-a)%7D%7B%5Csin%20(90-%5Cdelta)%7D=%5Cfrac%7B%5Csin%20t%7D%7B%5Csin%20z%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Csin%20t%20%5Ccos%20%5Cdelta%20=%20%5Csin%20z%20%5Csin%20a."></p>
+<p>Po dosadení do vzťahu pre <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Bd%7Dz/%5Cmathrm%7Bd%7D%5CLambda"> dostaneme</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CLambda%7D=%5Csin%20a%20%5Ccos%20%5CPhi."></p>
+<p>Následne vyjadríme koeficienty pre približné hodnoty neznámych parametrov a jednotlivé merania (okamihy merania <img src="https://latex.codecogs.com/png.latex?j"> a príslušné hviezdy <img src="https://latex.codecogs.com/png.latex?i">), pričom tie sa prejavia v približných azimutoch <img src="https://latex.codecogs.com/png.latex?a_%7B0_j%7D%5Ei">, ktoré vypočítame zo známeho vzťahu</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctan%20a%20=%20%5Cfrac%7B%5Csin%20t%20%5Ccos%20%5Cdelta%7D%7B-%5Ccos%5CPhi%20%5Csin%5Cdelta%20+%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t%20%7D,"></p>
+<p>ktorý po dosadení príslušných hodnôt bude mať tvar</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctan%20a_%7B0_j%7D%5Ei%20=%20%5Cfrac%7B%5Csin%20t_%7B0_j%7D%5Ei%20%5Ccos%20%5Cdelta%5Ei%7D%7B-%5Ccos%5CPhi_0%20%5Csin%5Cdelta%5Ei%20+%20%5Csin%5CPhi_0%20%5Ccos%5Cdelta%5Ei%20%5Ccos%20t_%7B0_j%7D%5Ei%20%7D."></p>
+<p>Koeficienty matice plánu vyčíslené pre približné hodnoty neznámych parametrov teda budú v tvare <img src="https://latex.codecogs.com/png.latex?%5C%5C"> (<img src="https://latex.codecogs.com/png.latex?j">-ty riadok / meranie)</p>
+<p><img src="https://latex.codecogs.com/png.latex?A_%7Bj,1%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CPhi%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Ccos%20a_%7B0_j%7D%5Ei,"> <img src="https://latex.codecogs.com/png.latex?A_%7Bj,2%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CLambda%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Csin%20a_%7B0_j%7D%5Ei%20%5Ccos%5CPhi_0."></p>
+<p>Následne môžeme odhadnúť neznáme parametre v štandardnom tvare (Gaussov-Markovov model)</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5CDelta%5Chat%5CTheta%7D%20=%20(%5Cmathbf%7BA%7D%5ET%5Cmathbf%7BA%7D)%5E%7B-1%7D%5Cmathbf%7BA%7D%5ET%5Cmathbf%7By%7D,"></p>
+<p>kde <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7By%7D"> je vektor redukovaných meraní (<img src="https://latex.codecogs.com/png.latex?y_j=z_j-z_%7B0_j%7D">).</p>
+<p>Jednotková disperzia, kovariančná matica odhadnutých parametrov a stredné chyby odhadnutých parametrov</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_0%5E2%20=%20%5Cfrac%7B%5Cmathbf%7Bv%7D%5ET%5Cmathbf%7Bv%7D%7D%7Bn-k%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta%7D%7D%20=%20%5Chat%5Csigma_0%5E2(%5Cmathbf%7BA%7D%5ET%5Cmathbf%7BA%7D)%5E%7B-1%7D"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_%7B%5CDelta%5Chat%5CPhi%7D=%5Csqrt%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta_%7B1,1%7D%7D%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_%7B%5CDelta%5Chat%5CLambda%7D=%5Csqrt%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta_%7B2,2%7D%7D%7D."></p>
+<p>Výsledné odhadnuté vyrovnané astronomické zemepisné súradnice</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5CPhi%20=%20%5CPhi_0%20+%20%5CDelta%5Chat%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5CLambda%20=%20%5CLambda_0%20+%20%5CDelta%5Chat%5CLambda."></p>
+<p>Následne môžeme vypočítať zložky astronomickej zvislicovej odchýlky, jej veľkosť a azimut podľa známych vzťahov</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5Cxi%20=%20%5Chat%5CPhi%20-%20%5Cvarphi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Ceta%20=%20(%5Chat%5CLambda%20-%20%5Clambda)%20%5Ccos%5Chat%5CPhi."></p>
+<p>Príslušné stredné chyby získame aplikáciou zákona o šírení variancií a kovariancií.</p>
+</section>
+<section id="redukcia-astronomických-zemepisných-súradníc" class="level2">
+<h2 class="anchored" data-anchor-id="redukcia-astronomických-zemepisných-súradníc">Redukcia astronomických zemepisných súradníc</h2>
+<p>Odhadnuté astronomické zemepisné súradnice sú výsledkom merania. Preto sú vztiahnuté k okamžitej polohe rotačnej osi (okamžitému pólu, či už z pohľadu terestrického alebo nebeského), k hladinovej ploche stanoviska a okamžitej zvislici (dotyčnici k tiažnici v bode stanoviska), resp. astronomickej meridiánovej rovine stanoviska. Preto sa astronomické súradnice nazývajú aj <em>“prirodzené”</em> - na ich definíciu a realizáciu nepotrebujeme žiadne náhradné geometrické teleso, ale sú definované fyzikálne (prirodzene) prostredníctvom urovnaného prístroja, ktorý pracuje v tiažovom (fyzikálnom) poli Zeme.</p>
+<p>Aby sme takto získané okamžité astronomické zemepisné súradnice mohli ďalej použiť na rôzne iné účely, musíme ich redukovať. Tým postupne získame stredné, geoidické alebo elipsoidické zemepisné súradnice.</p>
+<section id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice">Redukcia na stredný pól - stredné (redukované) zemepisné súradnice</h3>
+<p>Ako bolo uvedené vyššie, určené vyrovnané astronomické zemepisné súradnice sú vztiahnuté k okamžitej rotačnej osi Zeme (okamžitému terestrickému pólu). Zemský pól (a teda aj rotačná os) v dôsledku meteorologických a geofyzikálnych procesov prebiehajúcich v zemskom telese neustále mení svoju polohu. Ide o tzv. pohyb pólu. Preto sa v súčasnosti poloha okamžitého pólu určuje voči jeho konvenčne prijatej strednej polohe, ktorým je pól systému ITRS (v akej epoche???). Súradnicový systém, v ktorom sa určuje poloha okamžitého pólu je definovaný dotykovou rovinou v mieste pólu ITRS, ktorý je jeho začiatkom, os +x je v smere greenwichského meridiánu (oficiálne sa označuje ako IRM - IERS Reference Meridian a pól ITRS je zároveň pól IRP - IERS Reference Pole), os +y je v smere meridiánu <img src="https://latex.codecogs.com/png.latex?%5CLambda%20=%20+270%5E%7B%5Codot%7D">. Súradnice okamžitého pólu sú zverejňované službou IERS na ich stránkach, rámcovo nadobúdajú hodnoty zlomkov uhlových sekúnd (približne <img src="https://latex.codecogs.com/png.latex?0.5%22">), čo zodpovedá pohybu pólu okolo jeho strednej polohy v smere rotácie Zeme po kružnici s variabilným polomerom v rozmedzí <img src="https://latex.codecogs.com/png.latex?2.5%20-%209.5%20%5C,%20%5Cmathrm%7Bm%7D">. Súradnice vztiahnuté k strednému pólu zbaveného pohybu pólu nazývame <em>stredné</em> alebo <em>redukované</em>.</p>
+<p>Okamžité astronomické súradnice zredukujeme na stredné nasledovnými vzťahmi</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_s%20=%20%5CPhi%20+%20%5CDelta%5CPhi_P,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_s%20=%20%5CLambda%20+%20%5CDelta%5CLambda_P,"></p>
+<p>kde <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P,%20%5CDelta%5CLambda_P"> sú príslušné redukcie z okamžitého pólu na stredný v dôsledku pohybu pólu a ktoré vypočítame ako</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P%20=%20-(x_p%5Ccos%5CLambda%20-%20y_p%5Csin%5CLambda),"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_P%20=%20-(x_p%5Csin%5CLambda%20+%20y_p%5Ccos%5CLambda)%5Ctan%5CPhi."></p>
+<p>Keďže súradnice pólu nepresiahnu hodnotu <img src="https://latex.codecogs.com/png.latex?0.5%22">, môžeme na pravej strane bez straty presnosti v prípade potreby zameniť okamžité súradnice za stredné a naopak (ak by sme chceli vykonať opačnú redukciu - zo stredných na okamžité astronomické zemepisné súradnice).</p>
+</section>
+<section id="redukcia-na-geoid---geoidické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-geoid---geoidické-zemepisné-súradnice">Redukcia na geoid - geoidické zemepisné súradnice</h3>
+<p>Astronomické zemepisné súradnice a azimut, ktoré sú výsledkom merania v teréne, sú vztiahnuté na lokálnu hladinovú plochu daného bodu. Nevzťahujú sa teda na nejakú spoločnú referenčnú plochu, akou je v geodézii geoid. S cieľom, aby sme mohli určené súradnice využiť na riešenie niektorých úloh geodézie, napr. na určenie priebehu geoidu, redukujeme ich na povrch geoidu pomocou korekcií <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t,%20%5CDelta%5CLambda_t">. Pre výsledné <em>geoidické</em> súradnice potom platí</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_g%20=%20%5CPhi%20+%20%5CDelta%5CPhi_t,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_g%20=%20%5CLambda%20+%20%5CDelta%5CLambda_t,"></p>
+<p>kde pre redukcie platí</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t%20=%20-0.0017%22H%5Csin2%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_t%20=%200,"></p>
+<p>pričom index <img src="https://latex.codecogs.com/png.latex?t"> označuje skutočnosť, že uvedené redukcie sú dôsledkom zakrivenia tiažnice medzi geoidom a hladinovou plochou stanoviska. Tiažnica je priestorovou krivkou, preto podlieha zakriveniu v smere meridiánu, prvého vertikálu (obe sú to krivosti) a aj v pozdĺžnom smere, teda torzii. Výsledkom redukcie sú tak súradnice, ktoré sú redukované na hladinovú plochu geoidu a zvislicu na povrchu geoidu (na ktorý sme sa dostali prechodom z pôvodnej hladinovej plochy pozdĺž tiažnice).</p>
+</section>
+<section id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice">Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice</h3>
+<p>Pokiaľ máme k dispozícii zložky zvislicovej odchýlky, môžeme astronomické zemepisné súradnice redukovať na plochu a k normále zvoleného referenčného elipsoidu pomocou vzťahov</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cvarphi%20=%20%5CPhi%20-%20%5CDelta%5CPhi_G%20=%20%5CPhi%20-%20%5Cxi,"> <img src="https://latex.codecogs.com/png.latex?%5Clambda%20=%20%5CLambda%20-%20%5CDelta%5CLambda_G%20=%20%5CLambda%20-%20%5Ceta%5Csec%5CPhi."></p>
+<p>Keďže zvislicová odchýlka bola predmetom určenia pomocou astronomického a GNSS merania, tento krok v rámci tejto úlohy vynechávame (keďže elipsoidické súradnice sme získali priamo meraním).</p>
+<p><img src="https://latex.codecogs.com/png.latex?================================================="> Pozn.</p>
+<p>Pri výpočte zvislicovej odchýlky by mali byť elipsoidické súradnice opravené o zakrivenie normálnej tiažnice v danom bode - tým sa poloha redukuje z normály k elipsoidu na normálnu zvislicu, t.j. dotyčnicu k normálnej tiažnici, pričom toto zakrivenie sa prejavuje len v smere meridiánu (normálna tiažnica je rovinná krivka s krivosťou len v meridiánovej rovine). Ide vlastne o normálnu zvislicovú odchýlku, ktorá má len meridiánovú zložku. Normálna tiažnica je v každom bode kolmá na hladinovú plochu konfokálneho elipsoidu.</p>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <guid>https://pavolletko.github.io/my-site/blog/posts/FILA-post/</guid>
+  <pubDate>Thu, 26 Nov 2026 23:00:00 GMT</pubDate>
+</item>
 <item>
   <title>VLBI - spracovanie merania</title>
   <dc:creator>Pavol Letko</dc:creator>
@@ -247,99 +340,6 @@ Tab.&nbsp;2: Interpolované veličiny.
 
  ]]></description>
   <guid>https://pavolletko.github.io/my-site/blog/posts/VLBI-post/</guid>
-  <pubDate>Wed, 28 Oct 2026 23:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Súčasné určenie astronomickej zemepisnej šírky a dĺžky</title>
-  <dc:creator>Pavol Letko</dc:creator>
-  <link>https://pavolletko.github.io/my-site/blog/posts/FILA-post/</link>
-  <description><![CDATA[ 
-
-
-
-
-<section id="odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model" class="level2">
-<h2 class="anchored" data-anchor-id="odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model">Odhad vyrovnaných astronomických súradníc - druhý lineárny model</h2>
-<p>Štatistický model má tvar (pre jedno meranie <img src="https://latex.codecogs.com/png.latex?j">):</p>
-<p><img src="https://latex.codecogs.com/png.latex?z_j%20+%20v_j%20=%20z_%7B0_j%7D%20+%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D%5CDelta%5Chat%5CPhi%20+%0A%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D%5CDelta%5Chat%5CLambda,"></p>
-<p>resp. pre opravu <img src="https://latex.codecogs.com/png.latex?v_j"></p>
-<p><img src="https://latex.codecogs.com/png.latex?v_j%20=%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D%5CDelta%5Chat%5CPhi%20+%0A%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D%5CDelta%5Chat%5CLambda%20-%20(z_j%20-%20%20z_%7B0_j%7D),"></p>
-<p>kde <img src="https://latex.codecogs.com/png.latex?z_j"> a <img src="https://latex.codecogs.com/png.latex?z_%7B0_j%7D"> sú realizácie náhodného vektora meraní [zenitovej vzdialenosti], resp. približná hodnota meranej zenitovej vzdialenosti vyplývajúca z modelu merania (určujúcej rovnice vyčíslenej pre približné hodnoty neznámych parametrov <img src="https://latex.codecogs.com/png.latex?%5CPhi_0"> a <img src="https://latex.codecogs.com/png.latex?%5CLambda_0">). Člen <img src="https://latex.codecogs.com/png.latex?z_j%20-%20z_%7B0_j%7D"> je redukované meranie <img src="https://latex.codecogs.com/png.latex?y_j">.</p>
-<p>Určujúca rovnica vyplýva z nautického trojuholníka - kosínusová veta pre stranu:</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%20z%20=%20%5Csin%5CPhi%20%5Csin%5Cdelta%20+%20%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t,"></p>
-<p>ktorá vyčíslená pre približné hodnoty parametrov, okamih merania <img src="https://latex.codecogs.com/png.latex?j"> a interpolované rovníkové súradnice <img src="https://latex.codecogs.com/png.latex?%5C%5C"> (<img src="https://latex.codecogs.com/png.latex?%5Cdelta%5Ei">, <img src="https://latex.codecogs.com/png.latex?%5Calpha%5Ei">) hviezdy <img src="https://latex.codecogs.com/png.latex?i"> (počítané pre stred časového intervalu <img src="https://latex.codecogs.com/png.latex?T_%7Bstr%7D%5Ei">, počas ktorého bola hviezda <img src="https://latex.codecogs.com/png.latex?i"> meraná)</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Ccos%20z_%7B0_j%7D%20=%20%5Csin%5CPhi_0%20%5Csin%5Cdelta%5Ei%20+%20%5Ccos%5CPhi_0%20%5Ccos%5Cdelta%5Ei%20%5Ccos%20t_%7B0_j%7D%5Ei,"></p>
-<p>pričom pre približnú hodnotu hodinového uhla <img src="https://latex.codecogs.com/png.latex?t_%7B0_j%7D%5Ei"> platí</p>
-<p><img src="https://latex.codecogs.com/png.latex?t_%7B0_j%7D%5Ei=S_j+%5CLambda_0-%5Calpha%5Ei."></p>
-<p>Greenwichský pravý hviezdny čas vyjadruje okamih merania (transformáciou z časového systému <img src="https://latex.codecogs.com/png.latex?UT1">)</p>
-<p><img src="https://latex.codecogs.com/png.latex?S_j%20=%20(T_j%5E%7BUTC%7D-2%5Eh+DUT1)k%20+%20S_0,"></p>
-<p>kde <img src="https://latex.codecogs.com/png.latex?T_j%5E%7BUTC%7D"> je okamih merania v systéme <img src="https://latex.codecogs.com/png.latex?UTC"> (výsledok priemerovania a opravy o korekciu pracovných hodín).</p>
-<p>Približné súradnice stanoviska <img src="https://latex.codecogs.com/png.latex?%5CPhi_0"> a <img src="https://latex.codecogs.com/png.latex?%5CLambda_0"> sú rovné elipsoidickým súradniciam získaným z merania GNSS RTK na stanovisku.</p>
-<p>Na vyjadrenie opravy <img src="https://latex.codecogs.com/png.latex?v_j"> a odhad parametrov <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5CDelta%5Chat%5CTheta%7D=%5C%7B%5CDelta%5Chat%5CPhi,%5CDelta%5Chat%5CLambda%5C%7D"> potrebujeme poznať koeficienty matice plánu <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20A">, t.j. parciálne derivácie <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CPhi%7D"> a <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%20%5CLambda%7D"> vyčíslené pre okamih merania <img src="https://latex.codecogs.com/png.latex?j">, zodpovedajúcu hviezdu <img src="https://latex.codecogs.com/png.latex?i"> a približné hodnoty neznámych parametrov <img src="https://latex.codecogs.com/png.latex?%5CPhi_0">,<img src="https://latex.codecogs.com/png.latex?%5CLambda_0">.</p>
-<p>Keďže v určujúcej rovnici nevystupuje zenitová vzdialenosť priamo ako funkcia neznámych parametrov, ale samotná je vo vnútri funkcie <img src="https://latex.codecogs.com/png.latex?%5Ccos">, máme dve možnosti. Buď <img src="https://latex.codecogs.com/png.latex?z"> vyjadríme ako funkciu <img src="https://latex.codecogs.com/png.latex?%5Carccos"> a budeme derivovať priamo, alebo využijeme implicitnú deriváciu určujúcej rovnice</p>
-<p><img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20(%5Ccos%5CPhi%20%5Csin%5Cdelta)%5Cmathrm%7Bd%7D%5CPhi%20-%20(%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%5Cmathrm%7Bd%7D%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20(%5Ccos%5CPhi%20%5Csin%5Cdelta%20-%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%5Cmathrm%7Bd%7D%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CPhi%7D=%5Cfrac%7B(%5Ccos%5CPhi%20%5Csin%5Cdelta%20-%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t)%7D%7B-%5Csin%20z%7D."></p>
-<p>Poslednú rovnicu upravíme tak, aby neobsahovala zenitovú vzdialenosť (v parciálnych deriváciach na pravej strane rovnice XY by nemala vystupovať meraná veličina, ale len určované neznáme parametre, resp. ostatné ‘určiteľné’ veličiny). Využijeme na to opäť nautický trojuholník, konkrétne sínusovo-kosínusovú vetu pre stranu <img src="https://latex.codecogs.com/png.latex?z"> a priľahlý uhol <img src="https://latex.codecogs.com/png.latex?180-a"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Csin%20z%20%5Ccos%20(180-a)=%5Ccos%20(90-%5Cdelta)%20%5Csin%20(90-%5CPhi)%20-%20%5Csin%20(90-%5Cdelta)%20%5Ccos%20(90-%5CPhi)%20%5Ccos%20t,"> <img src="https://latex.codecogs.com/png.latex?%5Csin%20z%20%5Ccos%20a%20=%20-%5Csin%20%5Cdelta%20%5Ccos%20%5CPhi%20+%20%5Ccos%20%5Cdelta%20%5Csin%20%5CPhi%20%5Ccos%20t"></p>
-<p>Po dosadení do vzťahu pre <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Bd%7Dz/%5Cmathrm%7Bd%7D%5CPhi"> dostaneme</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CPhi%7D=%5Ccos%20a."></p>
-<p>Podobne postupujeme aj pri vyjadrení druhého koeficientu</p>
-<p><img src="https://latex.codecogs.com/png.latex?-%5Csin%20z%20%5C,%20%5Cmathrm%7Bd%7D%20z%20=%20-%20(%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Csin%20t)%5Cmathrm%7Bd%7D%5CLambda."> <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CLambda%7D=%5Cfrac%7B%5Ccos%5CPhi%20%5Ccos%5Cdelta%20%5Csin%20t%7D%7B%5Csin%20z%7D."></p>
-<p>Na úpravu (z rovnakých príčin ako pri prvom koeficiente) využijeme opäť nautický trojuholník, konkrétne sínusovú vetu pre stranu <img src="https://latex.codecogs.com/png.latex?z"> a priľahlý uhol <img src="https://latex.codecogs.com/png.latex?180-a"></p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Csin%20(180-a)%7D%7B%5Csin%20(90-%5Cdelta)%7D=%5Cfrac%7B%5Csin%20t%7D%7B%5Csin%20z%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Csin%20t%20%5Ccos%20%5Cdelta%20=%20%5Csin%20z%20%5Csin%20a."></p>
-<p>Po dosadení do vzťahu pre <img src="https://latex.codecogs.com/png.latex?%5Cmathrm%7Bd%7Dz/%5Cmathrm%7Bd%7D%5CLambda"> dostaneme</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cmathrm%7Bd%7Dz%7D%7B%5Cmathrm%7Bd%7D%5CLambda%7D=%5Csin%20a%20%5Ccos%20%5CPhi."></p>
-<p>Následne vyjadríme koeficienty pre približné hodnoty neznámych parametrov a jednotlivé merania (okamihy merania <img src="https://latex.codecogs.com/png.latex?j"> a príslušné hviezdy <img src="https://latex.codecogs.com/png.latex?i">), pričom tie sa prejavia v približných azimutoch <img src="https://latex.codecogs.com/png.latex?a_%7B0_j%7D%5Ei">, ktoré vypočítame zo známeho vzťahu</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Ctan%20a%20=%20%5Cfrac%7B%5Csin%20t%20%5Ccos%20%5Cdelta%7D%7B-%5Ccos%5CPhi%20%5Csin%5Cdelta%20+%20%5Csin%5CPhi%20%5Ccos%5Cdelta%20%5Ccos%20t%20%7D,"></p>
-<p>ktorý po dosadení príslušných hodnôt bude mať tvar</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Ctan%20a_%7B0_j%7D%5Ei%20=%20%5Cfrac%7B%5Csin%20t_%7B0_j%7D%5Ei%20%5Ccos%20%5Cdelta%5Ei%7D%7B-%5Ccos%5CPhi_0%20%5Csin%5Cdelta%5Ei%20+%20%5Csin%5CPhi_0%20%5Ccos%5Cdelta%5Ei%20%5Ccos%20t_%7B0_j%7D%5Ei%20%7D."></p>
-<p>Koeficienty matice plánu vyčíslené pre približné hodnoty neznámych parametrov teda budú v tvare <img src="https://latex.codecogs.com/png.latex?%5C%5C"> (<img src="https://latex.codecogs.com/png.latex?j">-ty riadok / meranie)</p>
-<p><img src="https://latex.codecogs.com/png.latex?A_%7Bj,1%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CPhi%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Ccos%20a_%7B0_j%7D%5Ei,"> <img src="https://latex.codecogs.com/png.latex?A_%7Bj,2%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CLambda%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Csin%20a_%7B0_j%7D%5Ei%20%5Ccos%5CPhi_0."></p>
-<p>Následne môžeme odhadnúť neznáme parametre v štandardnom tvare (Gaussov-Markovov model)</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5CDelta%5Chat%5CTheta%7D%20=%20(%5Cmathbf%7BA%7D%5ET%5Cmathbf%7BA%7D)%5E%7B-1%7D%5Cmathbf%7BA%7D%5ET%5Cmathbf%7By%7D,"></p>
-<p>kde <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7By%7D"> je vektor redukovaných meraní (<img src="https://latex.codecogs.com/png.latex?y_j=z_j-z_%7B0_j%7D">).</p>
-<p>Jednotková disperzia, kovariančná matica odhadnutých parametrov a stredné chyby odhadnutých parametrov</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_0%5E2%20=%20%5Cfrac%7B%5Cmathbf%7Bv%7D%5ET%5Cmathbf%7Bv%7D%7D%7Bn-k%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta%7D%7D%20=%20%5Chat%5Csigma_0%5E2(%5Cmathbf%7BA%7D%5ET%5Cmathbf%7BA%7D)%5E%7B-1%7D"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_%7B%5CDelta%5Chat%5CPhi%7D=%5Csqrt%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta_%7B1,1%7D%7D%7D,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Csigma_%7B%5CDelta%5Chat%5CLambda%7D=%5Csqrt%7B%5Chat%5CSigma_%7B%5CDelta%5Chat%5CTheta_%7B2,2%7D%7D%7D."></p>
-<p>Výsledné odhadnuté vyrovnané astronomické zemepisné súradnice</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5CPhi%20=%20%5CPhi_0%20+%20%5CDelta%5Chat%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5CLambda%20=%20%5CLambda_0%20+%20%5CDelta%5Chat%5CLambda."></p>
-<p>Následne môžeme vypočítať zložky astronomickej zvislicovej odchýlky, jej veľkosť a azimut podľa známych vzťahov</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Chat%5Cxi%20=%20%5Chat%5CPhi%20-%20%5Cvarphi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Ceta%20=%20(%5Chat%5CLambda%20-%20%5Clambda)%20%5Ccos%5Chat%5CPhi."></p>
-<p>Príslušné stredné chyby získame aplikáciou zákona o šírení variancií a kovariancií.</p>
-</section>
-<section id="redukcia-astronomických-zemepisných-súradníc" class="level2">
-<h2 class="anchored" data-anchor-id="redukcia-astronomických-zemepisných-súradníc">Redukcia astronomických zemepisných súradníc</h2>
-<p>Odhadnuté astronomické zemepisné súradnice sú výsledkom merania. Preto sú vztiahnuté k okamžitej polohe rotačnej osi (okamžitému pólu, či už z pohľadu terestrického alebo nebeského), k hladinovej ploche stanoviska a okamžitej zvislici (dotyčnici k tiažnici v bode stanoviska), resp. astronomickej meridiánovej rovine stanoviska. Preto sa astronomické súradnice nazývajú aj <em>“prirodzené”</em> - na ich definíciu a realizáciu nepotrebujeme žiadne náhradné geometrické teleso, ale sú definované fyzikálne (prirodzene) prostredníctvom urovnaného prístroja, ktorý pracuje v tiažovom (fyzikálnom) poli Zeme.</p>
-<p>Aby sme takto získané okamžité astronomické zemepisné súradnice mohli ďalej použiť na rôzne iné účely, musíme ich redukovať. Tým postupne získame stredné, geoidické alebo elipsoidické zemepisné súradnice.</p>
-<section id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" class="level3">
-<h3 class="anchored" data-anchor-id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice">Redukcia na stredný pól - stredné (redukované) zemepisné súradnice</h3>
-<p>Ako bolo uvedené vyššie, určené vyrovnané astronomické zemepisné súradnice sú vztiahnuté k okamžitej rotačnej osi Zeme (okamžitému terestrickému pólu). Zemský pól (a teda aj rotačná os) v dôsledku meteorologických a geofyzikálnych procesov prebiehajúcich v zemskom telese neustále mení svoju polohu. Ide o tzv. pohyb pólu. Preto sa v súčasnosti poloha okamžitého pólu určuje voči jeho konvenčne prijatej strednej polohe, ktorým je pól systému ITRS (v akej epoche???). Súradnicový systém, v ktorom sa určuje poloha okamžitého pólu je definovaný dotykovou rovinou v mieste pólu ITRS, ktorý je jeho začiatkom, os +x je v smere greenwichského meridiánu (oficiálne sa označuje ako IRM - IERS Reference Meridian a pól ITRS je zároveň pól IRP - IERS Reference Pole), os +y je v smere meridiánu <img src="https://latex.codecogs.com/png.latex?%5CLambda%20=%20+270%5E%7B%5Codot%7D">. Súradnice okamžitého pólu sú zverejňované službou IERS na ich stránkach, rámcovo nadobúdajú hodnoty zlomkov uhlových sekúnd (približne <img src="https://latex.codecogs.com/png.latex?0.5%22">), čo zodpovedá pohybu pólu okolo jeho strednej polohy v smere rotácie Zeme po kružnici s variabilným polomerom v rozmedzí <img src="https://latex.codecogs.com/png.latex?2.5%20-%209.5%20%5C,%20%5Cmathrm%7Bm%7D">. Súradnice vztiahnuté k strednému pólu zbaveného pohybu pólu nazývame <em>stredné</em> alebo <em>redukované</em>.</p>
-<p>Okamžité astronomické súradnice zredukujeme na stredné nasledovnými vzťahmi</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_s%20=%20%5CPhi%20+%20%5CDelta%5CPhi_P,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_s%20=%20%5CLambda%20+%20%5CDelta%5CLambda_P,"></p>
-<p>kde <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P,%20%5CDelta%5CLambda_P"> sú príslušné redukcie z okamžitého pólu na stredný v dôsledku pohybu pólu a ktoré vypočítame ako</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P%20=%20-(x_p%5Ccos%5CLambda%20-%20y_p%5Csin%5CLambda),"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_P%20=%20-(x_p%5Csin%5CLambda%20+%20y_p%5Ccos%5CLambda)%5Ctan%5CPhi."></p>
-<p>Keďže súradnice pólu nepresiahnu hodnotu <img src="https://latex.codecogs.com/png.latex?0.5%22">, môžeme na pravej strane bez straty presnosti v prípade potreby zameniť okamžité súradnice za stredné a naopak (ak by sme chceli vykonať opačnú redukciu - zo stredných na okamžité astronomické zemepisné súradnice).</p>
-</section>
-<section id="redukcia-na-geoid---geoidické-zemepisné-súradnice" class="level3">
-<h3 class="anchored" data-anchor-id="redukcia-na-geoid---geoidické-zemepisné-súradnice">Redukcia na geoid - geoidické zemepisné súradnice</h3>
-<p>Astronomické zemepisné súradnice a azimut, ktoré sú výsledkom merania v teréne, sú vztiahnuté na lokálnu hladinovú plochu daného bodu. Nevzťahujú sa teda na nejakú spoločnú referenčnú plochu, akou je v geodézii geoid. S cieľom, aby sme mohli určené súradnice využiť na riešenie niektorých úloh geodézie, napr. na určenie priebehu geoidu, redukujeme ich na povrch geoidu pomocou korekcií <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t,%20%5CDelta%5CLambda_t">. Pre výsledné <em>geoidické</em> súradnice potom platí</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_g%20=%20%5CPhi%20+%20%5CDelta%5CPhi_t,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_g%20=%20%5CLambda%20+%20%5CDelta%5CLambda_t,"></p>
-<p>kde pre redukcie platí</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t%20=%20-0.0017%22H%5Csin2%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_t%20=%200,"></p>
-<p>pričom index <img src="https://latex.codecogs.com/png.latex?t"> označuje skutočnosť, že uvedené redukcie sú dôsledkom zakrivenia tiažnice medzi geoidom a hladinovou plochou stanoviska. Tiažnica je priestorovou krivkou, preto podlieha zakriveniu v smere meridiánu, prvého vertikálu (obe sú to krivosti) a aj v pozdĺžnom smere, teda torzii. Výsledkom redukcie sú tak súradnice, ktoré sú redukované na hladinovú plochu geoidu a zvislicu na povrchu geoidu (na ktorý sme sa dostali prechodom z pôvodnej hladinovej plochy pozdĺž tiažnice).</p>
-</section>
-<section id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" class="level3">
-<h3 class="anchored" data-anchor-id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice">Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice</h3>
-<p>Pokiaľ máme k dispozícii zložky zvislicovej odchýlky, môžeme astronomické zemepisné súradnice redukovať na plochu a k normále zvoleného referenčného elipsoidu pomocou vzťahov</p>
-<p><img src="https://latex.codecogs.com/png.latex?%5Cvarphi%20=%20%5CPhi%20-%20%5CDelta%5CPhi_G%20=%20%5CPhi%20-%20%5Cxi,"> <img src="https://latex.codecogs.com/png.latex?%5Clambda%20=%20%5CLambda%20-%20%5CDelta%5CLambda_G%20=%20%5CLambda%20-%20%5Ceta%5Csec%5CPhi."></p>
-<p>Keďže zvislicová odchýlka bola predmetom určenia pomocou astronomického a GNSS merania, tento krok v rámci tejto úlohy vynechávame (keďže elipsoidické súradnice sme získali priamo meraním).</p>
-<p><img src="https://latex.codecogs.com/png.latex?================================================="> Pozn.</p>
-<p>Pri výpočte zvislicovej odchýlky by mali byť elipsoidické súradnice opravené o zakrivenie normálnej tiažnice v danom bode - tým sa poloha redukuje z normály k elipsoidu na normálnu zvislicu, t.j. dotyčnicu k normálnej tiažnici, pričom toto zakrivenie sa prejavuje len v smere meridiánu (normálna tiažnica je rovinná krivka s krivosťou len v meridiánovej rovine). Ide vlastne o normálnu zvislicovú odchýlku, ktorá má len meridiánovú zložku. Normálna tiažnica je v každom bode kolmá na hladinovú plochu konfokálneho elipsoidu.</p>
-
-
-</section>
-</section>
-
- ]]></description>
-  <guid>https://pavolletko.github.io/my-site/blog/posts/FILA-post/</guid>
   <pubDate>Wed, 28 Oct 2026 23:00:00 GMT</pubDate>
 </item>
 <item>
