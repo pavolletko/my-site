@@ -113,3 +113,55 @@ Následne môžeme vypočítať zložky astronomickej zvislicovej odchýlky, jej
 
 $$\hat\xi = \hat\Phi - \varphi,$$
 $$\hat\eta = (\hat\Lambda - \lambda) \cos\hat\Phi.$$
+
+Príslušné stredné chyby získame aplikáciou zákona o šírení variancií a kovariancií.
+
+## Redukcia astronomických zemepisných súradníc
+
+Odhadnuté astronomické zemepisné súradnice sú výsledkom merania. Preto sú vztiahnuté k okamžitej polohe rotačnej osi (okamžitému pólu, či už z pohľadu terestrického alebo nebeského), k hladinovej ploche stanoviska a okamžitej zvislici (dotyčnici k tiažnici v bode stanoviska), resp. astronomickej meridiánovej rovine stanoviska. Preto sa astronomické súradnice nazývajú aj *"prirodzené"* - na ich definíciu a realizáciu nepotrebujeme žiadne náhradné geometrické teleso, ale sú definované fyzikálne (prirodzene) prostredníctvom urovnaného prístroja, ktorý pracuje v tiažovom (fyzikálnom) poli Zeme.
+
+Aby sme takto získané okamžité astronomické zemepisné súradnice mohli ďalej použiť na rôzne iné účely, musíme ich redukovať. Tým postupne získame stredné, geoidické alebo elipsoidické zemepisné súradnice.
+
+### Redukcia na stredný pól - stredné (redukované) zemepisné súradnice
+
+Ako bolo uvedené vyššie, určené vyrovnané astronomické zemepisné súradnice sú vztiahnuté k okamžitej rotačnej osi Zeme (okamžitému terestrickému pólu). Zemský pól (a teda aj rotačná os) v dôsledku meteorologických a geofyzikálnych procesov prebiehajúcich v zemskom telese neustále mení svoju polohu. Ide o tzv. pohyb pólu. Preto sa v súčasnosti poloha okamžitého pólu určuje voči jeho konvenčne prijatej strednej polohe, ktorým je pól systému ITRS (v akej epoche???). Súradnicový systém, v ktorom sa určuje poloha okamžitého pólu je definovaný dotykovou rovinou v mieste pólu ITRS, ktorý je jeho začiatkom, os +x je v smere greenwichského meridiánu (oficiálne sa označuje ako IRM - IERS Reference Meridian a pól ITRS je zároveň pól IRP - IERS Reference Pole), os +y je v smere meridiánu $\Lambda = +270^{\odot}$. Súradnice okamžitého pólu sú zverejňované službou IERS na ich stránkach, rámcovo nadobúdajú hodnoty zlomkov uhlových sekúnd (približne $0.5"$), čo zodpovedá pohybu pólu okolo jeho strednej polohy v smere rotácie Zeme po kružnici s variabilným polomerom v rozmedzí $2.5 - 9.5 \, \mathrm{m}$. Súradnice vztiahnuté k strednému pólu zbaveného pohybu pólu nazývame *stredné* alebo *redukované*.
+
+Okamžité astronomické súradnice zredukujeme na stredné nasledovnými vzťahmi
+
+$$\Phi_s = \Phi + \Delta\Phi_P,$$
+$$\Lambda_s = \Lambda + \Delta\Lambda_P,$$
+
+kde $\Delta\Phi_P, \Delta\Lambda_P$ sú príslušné redukcie z okamžitého pólu na stredný v dôsledku pohybu pólu a ktoré vypočítame ako
+
+$$\Delta\Phi_P = -(x_p\cos\Lambda - y_p\sin\Lambda),$$
+$$\Delta\Lambda_P = -(x_p\sin\Lambda + y_p\cos\Lambda)\tan\Phi.$$
+
+Keďže súradnice pólu nepresiahnu hodnotu $0.5"$, môžeme na pravej strane bez straty presnosti v prípade potreby zameniť okamžité súradnice za stredné a naopak (ak by sme chceli vykonať opačnú redukciu - zo stredných na okamžité astronomické zemepisné súradnice).
+
+### Redukcia na geoid - geoidické zemepisné súradnice
+
+Astronomické zemepisné súradnice a azimut, ktoré sú výsledkom merania v teréne, sú vztiahnuté na lokálnu hladinovú plochu daného bodu. Nevzťahujú sa teda na nejakú spoločnú referenčnú plochu, akou je v geodézii geoid. S cieľom, aby sme mohli určené súradnice využiť na riešenie niektorých úloh geodézie, napr. na určenie priebehu geoidu, redukujeme ich na povrch geoidu pomocou korekcií $\Delta\Phi_t, \Delta\Lambda_t$. Pre výsledné *geoidické* súradnice potom platí
+
+$$\Phi_g = \Phi + \Delta\Phi_t,$$
+$$\Lambda_g = \Lambda + \Delta\Lambda_t,$$
+
+kde pre redukcie platí
+
+$$\Delta\Phi_t = -0.0017"H\sin2\Phi,$$
+$$\Delta\Lambda_t = 0,$$
+
+pričom index $t$ označuje skutočnosť, že uvedené redukcie sú dôsledkom zakrivenia tiažnice medzi geoidom a hladinovou plochou stanoviska. Tiažnica je priestorovou krivkou, preto podlieha zakriveniu v smere meridiánu, prvého vertikálu (obe sú to krivosti) a aj v pozdĺžnom smere, teda torzii. Výsledkom redukcie sú tak súradnice, ktoré sú redukované na hladinovú plochu geoidu a zvislicu na povrchu geoidu (na ktorý sme sa dostali prechodom z pôvodnej hladinovej plochy pozdĺž tiažnice).
+
+### Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice
+
+Pokiaľ máme k dispozícii zložky zvislicovej odchýlky, môžeme astronomické zemepisné súradnice redukovať na plochu a k normále zvoleného referenčného elipsoidu pomocou vzťahov
+
+$$\varphi = \Phi - \Delta\Phi_G = \Phi - \xi,$$
+$$\lambda = \Lambda - \Delta\Lambda_G = \Lambda - \eta\sec\Phi.$$
+
+Keďže zvislicová odchýlka bola predmetom určenia pomocou astronomického a GNSS merania, tento krok v rámci tejto úlohy vynechávame (keďže elipsoidické súradnice sme získali priamo meraním).
+
+$$=================================================$$
+Pozn.
+
+Pri výpočte zvislicovej odchýlky by mali byť elipsoidické súradnice opravené o zakrivenie normálnej tiažnice v danom bode - tým sa poloha redukuje z normály k elipsoidu na normálnu zvislicu, t.j. dotyčnicu k normálnej tiažnici, pričom toto zakrivenie sa prejavuje len v smere meridiánu (normálna tiažnica je rovinná krivka s krivosťou len v meridiánovej rovine). Ide vlastne o normálnu zvislicovú odchýlku, ktorá má len meridiánovú zložku. Normálna tiažnica je v každom bode kolmá na hladinovú plochu konfokálneho elipsoidu.

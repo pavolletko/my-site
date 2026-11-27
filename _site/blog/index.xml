@@ -293,7 +293,7 @@ Tab.&nbsp;2: Interpolované veličiny.
 <p>ktorý po dosadení príslušných hodnôt bude mať tvar</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Ctan%20a_%7B0_j%7D%5Ei%20=%20%5Cfrac%7B%5Csin%20t_%7B0_j%7D%5Ei%20%5Ccos%20%5Cdelta%5Ei%7D%7B-%5Ccos%5CPhi_0%20%5Csin%5Cdelta%5Ei%20+%20%5Csin%5CPhi_0%20%5Ccos%5Cdelta%5Ei%20%5Ccos%20t_%7B0_j%7D%5Ei%20%7D."></p>
 <p>Koeficienty matice plánu vyčíslené pre približné hodnoty neznámych parametrov teda budú v tvare <img src="https://latex.codecogs.com/png.latex?%5C%5C"> (<img src="https://latex.codecogs.com/png.latex?j">-ty riadok / meranie)</p>
-<p><img src="https://latex.codecogs.com/png.latex?a_%7Bj,1%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CPhi%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Ccos%20a_%7B0_j%7D%5Ei,"> <img src="https://latex.codecogs.com/png.latex?a_%7Bj,2%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CLambda%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Csin%20a_%7B0_j%7D%5Ei%20%5Ccos%5CPhi_0."></p>
+<p><img src="https://latex.codecogs.com/png.latex?A_%7Bj,1%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CPhi%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Ccos%20a_%7B0_j%7D%5Ei,"> <img src="https://latex.codecogs.com/png.latex?A_%7Bj,2%7D%20=%20%5Cfrac%7B%5Cpartial%20z%7D%7B%5Cpartial%5CLambda%7D%20%5Cbig%7C%20_%7B0j%7D%20=%20%5Csin%20a_%7B0_j%7D%5Ei%20%5Ccos%5CPhi_0."></p>
 <p>Následne môžeme odhadnúť neznáme parametre v štandardnom tvare (Gaussov-Markovov model)</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7B%5CDelta%5Chat%5CTheta%7D%20=%20(%5Cmathbf%7BA%7D%5ET%5Cmathbf%7BA%7D)%5E%7B-1%7D%5Cmathbf%7BA%7D%5ET%5Cmathbf%7By%7D,"></p>
 <p>kde <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7By%7D"> je vektor redukovaných meraní (<img src="https://latex.codecogs.com/png.latex?y_j=z_j-z_%7B0_j%7D">).</p>
@@ -303,8 +303,39 @@ Tab.&nbsp;2: Interpolované veličiny.
 <p><img src="https://latex.codecogs.com/png.latex?%5Chat%5CPhi%20=%20%5CPhi_0%20+%20%5CDelta%5Chat%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5CLambda%20=%20%5CLambda_0%20+%20%5CDelta%5Chat%5CLambda."></p>
 <p>Následne môžeme vypočítať zložky astronomickej zvislicovej odchýlky, jej veľkosť a azimut podľa známych vzťahov</p>
 <p><img src="https://latex.codecogs.com/png.latex?%5Chat%5Cxi%20=%20%5Chat%5CPhi%20-%20%5Cvarphi,"> <img src="https://latex.codecogs.com/png.latex?%5Chat%5Ceta%20=%20(%5Chat%5CLambda%20-%20%5Clambda)%20%5Ccos%5Chat%5CPhi."></p>
+<p>Príslušné stredné chyby získame aplikáciou zákona o šírení variancií a kovariancií.</p>
+</section>
+<section id="redukcia-astronomických-zemepisných-súradníc" class="level2">
+<h2 class="anchored" data-anchor-id="redukcia-astronomických-zemepisných-súradníc">Redukcia astronomických zemepisných súradníc</h2>
+<p>Odhadnuté astronomické zemepisné súradnice sú výsledkom merania. Preto sú vztiahnuté k okamžitej polohe rotačnej osi (okamžitému pólu, či už z pohľadu terestrického alebo nebeského), k hladinovej ploche stanoviska a okamžitej zvislici (dotyčnici k tiažnici v bode stanoviska), resp. astronomickej meridiánovej rovine stanoviska. Preto sa astronomické súradnice nazývajú aj <em>“prirodzené”</em> - na ich definíciu a realizáciu nepotrebujeme žiadne náhradné geometrické teleso, ale sú definované fyzikálne (prirodzene) prostredníctvom urovnaného prístroja, ktorý pracuje v tiažovom (fyzikálnom) poli Zeme.</p>
+<p>Aby sme takto získané okamžité astronomické zemepisné súradnice mohli ďalej použiť na rôzne iné účely, musíme ich redukovať. Tým postupne získame stredné, geoidické alebo elipsoidické zemepisné súradnice.</p>
+<section id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice">Redukcia na stredný pól - stredné (redukované) zemepisné súradnice</h3>
+<p>Ako bolo uvedené vyššie, určené vyrovnané astronomické zemepisné súradnice sú vztiahnuté k okamžitej rotačnej osi Zeme (okamžitému terestrickému pólu). Zemský pól (a teda aj rotačná os) v dôsledku meteorologických a geofyzikálnych procesov prebiehajúcich v zemskom telese neustále mení svoju polohu. Ide o tzv. pohyb pólu. Preto sa v súčasnosti poloha okamžitého pólu určuje voči jeho konvenčne prijatej strednej polohe, ktorým je pól systému ITRS (v akej epoche???). Súradnicový systém, v ktorom sa určuje poloha okamžitého pólu je definovaný dotykovou rovinou v mieste pólu ITRS, ktorý je jeho začiatkom, os +x je v smere greenwichského meridiánu (oficiálne sa označuje ako IRM - IERS Reference Meridian a pól ITRS je zároveň pól IRP - IERS Reference Pole), os +y je v smere meridiánu <img src="https://latex.codecogs.com/png.latex?%5CLambda%20=%20+270%5E%7B%5Codot%7D">. Súradnice okamžitého pólu sú zverejňované službou IERS na ich stránkach, rámcovo nadobúdajú hodnoty zlomkov uhlových sekúnd (približne <img src="https://latex.codecogs.com/png.latex?0.5%22">), čo zodpovedá pohybu pólu okolo jeho strednej polohy v smere rotácie Zeme po kružnici s variabilným polomerom v rozmedzí <img src="https://latex.codecogs.com/png.latex?2.5%20-%209.5%20%5C,%20%5Cmathrm%7Bm%7D">. Súradnice vztiahnuté k strednému pólu zbaveného pohybu pólu nazývame <em>stredné</em> alebo <em>redukované</em>.</p>
+<p>Okamžité astronomické súradnice zredukujeme na stredné nasledovnými vzťahmi</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_s%20=%20%5CPhi%20+%20%5CDelta%5CPhi_P,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_s%20=%20%5CLambda%20+%20%5CDelta%5CLambda_P,"></p>
+<p>kde <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P,%20%5CDelta%5CLambda_P"> sú príslušné redukcie z okamžitého pólu na stredný v dôsledku pohybu pólu a ktoré vypočítame ako</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_P%20=%20-(x_p%5Ccos%5CLambda%20-%20y_p%5Csin%5CLambda),"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_P%20=%20-(x_p%5Csin%5CLambda%20+%20y_p%5Ccos%5CLambda)%5Ctan%5CPhi."></p>
+<p>Keďže súradnice pólu nepresiahnu hodnotu <img src="https://latex.codecogs.com/png.latex?0.5%22">, môžeme na pravej strane bez straty presnosti v prípade potreby zameniť okamžité súradnice za stredné a naopak (ak by sme chceli vykonať opačnú redukciu - zo stredných na okamžité astronomické zemepisné súradnice).</p>
+</section>
+<section id="redukcia-na-geoid---geoidické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-geoid---geoidické-zemepisné-súradnice">Redukcia na geoid - geoidické zemepisné súradnice</h3>
+<p>Astronomické zemepisné súradnice a azimut, ktoré sú výsledkom merania v teréne, sú vztiahnuté na lokálnu hladinovú plochu daného bodu. Nevzťahujú sa teda na nejakú spoločnú referenčnú plochu, akou je v geodézii geoid. S cieľom, aby sme mohli určené súradnice využiť na riešenie niektorých úloh geodézie, napr. na určenie priebehu geoidu, redukujeme ich na povrch geoidu pomocou korekcií <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t,%20%5CDelta%5CLambda_t">. Pre výsledné <em>geoidické</em> súradnice potom platí</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CPhi_g%20=%20%5CPhi%20+%20%5CDelta%5CPhi_t,"> <img src="https://latex.codecogs.com/png.latex?%5CLambda_g%20=%20%5CLambda%20+%20%5CDelta%5CLambda_t,"></p>
+<p>kde pre redukcie platí</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5CDelta%5CPhi_t%20=%20-0.0017%22H%5Csin2%5CPhi,"> <img src="https://latex.codecogs.com/png.latex?%5CDelta%5CLambda_t%20=%200,"></p>
+<p>pričom index <img src="https://latex.codecogs.com/png.latex?t"> označuje skutočnosť, že uvedené redukcie sú dôsledkom zakrivenia tiažnice medzi geoidom a hladinovou plochou stanoviska. Tiažnica je priestorovou krivkou, preto podlieha zakriveniu v smere meridiánu, prvého vertikálu (obe sú to krivosti) a aj v pozdĺžnom smere, teda torzii. Výsledkom redukcie sú tak súradnice, ktoré sú redukované na hladinovú plochu geoidu a zvislicu na povrchu geoidu (na ktorý sme sa dostali prechodom z pôvodnej hladinovej plochy pozdĺž tiažnice).</p>
+</section>
+<section id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice">Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice</h3>
+<p>Pokiaľ máme k dispozícii zložky zvislicovej odchýlky, môžeme astronomické zemepisné súradnice redukovať na plochu a k normále zvoleného referenčného elipsoidu pomocou vzťahov</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cvarphi%20=%20%5CPhi%20-%20%5CDelta%5CPhi_G%20=%20%5CPhi%20-%20%5Cxi,"> <img src="https://latex.codecogs.com/png.latex?%5Clambda%20=%20%5CLambda%20-%20%5CDelta%5CLambda_G%20=%20%5CLambda%20-%20%5Ceta%5Csec%5CPhi."></p>
+<p>Keďže zvislicová odchýlka bola predmetom určenia pomocou astronomického a GNSS merania, tento krok v rámci tejto úlohy vynechávame (keďže elipsoidické súradnice sme získali priamo meraním).</p>
+<p><img src="https://latex.codecogs.com/png.latex?================================================="> Pozn.</p>
+<p>Pri výpočte zvislicovej odchýlky by mali byť elipsoidické súradnice opravené o zakrivenie normálnej tiažnice v danom bode - tým sa poloha redukuje z normály k elipsoidu na normálnu zvislicu, t.j. dotyčnicu k normálnej tiažnici, pričom toto zakrivenie sa prejavuje len v smere meridiánu (normálna tiažnica je rovinná krivka s krivosťou len v meridiánovej rovine). Ide vlastne o normálnu zvislicovú odchýlku, ktorá má len meridiánovú zložku. Normálna tiažnica je v každom bode kolmá na hladinovú plochu konfokálneho elipsoidu.</p>
 
 
+</section>
 </section>
 
  ]]></description>
