@@ -248,6 +248,12 @@ window.Quarto = {
    
   <ul>
   <li><a href="#odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model" id="toc-odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model" class="nav-link active" data-scroll-target="#odhad-vyrovnaných-astronomických-súradníc---druhý-lineárny-model">Odhad vyrovnaných astronomických súradníc - druhý lineárny model</a></li>
+  <li><a href="#redukcia-astronomických-zemepisných-súradníc" id="toc-redukcia-astronomických-zemepisných-súradníc" class="nav-link" data-scroll-target="#redukcia-astronomických-zemepisných-súradníc">Redukcia astronomických zemepisných súradníc</a>
+  <ul class="collapse">
+  <li><a href="#redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" id="toc-redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" class="nav-link" data-scroll-target="#redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice">Redukcia na stredný pól - stredné (redukované) zemepisné súradnice</a></li>
+  <li><a href="#redukcia-na-geoid---geoidické-zemepisné-súradnice" id="toc-redukcia-na-geoid---geoidické-zemepisné-súradnice" class="nav-link" data-scroll-target="#redukcia-na-geoid---geoidické-zemepisné-súradnice">Redukcia na geoid - geoidické zemepisné súradnice</a></li>
+  <li><a href="#redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" id="toc-redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" class="nav-link" data-scroll-target="#redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice">Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -337,8 +343,39 @@ window.Quarto = {
 <p><span class="math display">\[\hat\Phi = \Phi_0 + \Delta\hat\Phi,\]</span> <span class="math display">\[\hat\Lambda = \Lambda_0 + \Delta\hat\Lambda.\]</span></p>
 <p>Následne môžeme vypočítať zložky astronomickej zvislicovej odchýlky, jej veľkosť a azimut podľa známych vzťahov</p>
 <p><span class="math display">\[\hat\xi = \hat\Phi - \varphi,\]</span> <span class="math display">\[\hat\eta = (\hat\Lambda - \lambda) \cos\hat\Phi.\]</span></p>
+<p>Príslušné stredné chyby získame aplikáciou zákona o šírení variancií a kovariancií.</p>
+</section>
+<section id="redukcia-astronomických-zemepisných-súradníc" class="level2">
+<h2 class="anchored" data-anchor-id="redukcia-astronomických-zemepisných-súradníc">Redukcia astronomických zemepisných súradníc</h2>
+<p>Odhadnuté astronomické zemepisné súradnice sú výsledkom merania. Preto sú vztiahnuté k okamžitej polohe rotačnej osi (okamžitému pólu, či už z pohľadu terestrického alebo nebeského), k hladinovej ploche stanoviska a okamžitej zvislici (dotyčnici k tiažnici v bode stanoviska), resp. astronomickej meridiánovej rovine stanoviska. Preto sa astronomické súradnice nazývajú aj <em>“prirodzené”</em> - na ich definíciu a realizáciu nepotrebujeme žiadne náhradné geometrické teleso, ale sú definované fyzikálne (prirodzene) prostredníctvom urovnaného prístroja, ktorý pracuje v tiažovom (fyzikálnom) poli Zeme.</p>
+<p>Aby sme takto získané okamžité astronomické zemepisné súradnice mohli ďalej použiť na rôzne iné účely, musíme ich redukovať. Tým postupne získame stredné, geoidické alebo elipsoidické zemepisné súradnice.</p>
+<section id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-stredný-pól---stredné-redukované-zemepisné-súradnice">Redukcia na stredný pól - stredné (redukované) zemepisné súradnice</h3>
+<p>Ako bolo uvedené vyššie, určené vyrovnané astronomické zemepisné súradnice sú vztiahnuté k okamžitej rotačnej osi Zeme (okamžitému terestrickému pólu). Zemský pól (a teda aj rotačná os) v dôsledku meteorologických a geofyzikálnych procesov prebiehajúcich v zemskom telese neustále mení svoju polohu. Ide o tzv. pohyb pólu. Preto sa v súčasnosti poloha okamžitého pólu určuje voči jeho konvenčne prijatej strednej polohe, ktorým je pól systému ITRS (v akej epoche???). Súradnicový systém, v ktorom sa určuje poloha okamžitého pólu je definovaný dotykovou rovinou v mieste pólu ITRS, ktorý je jeho začiatkom, os +x je v smere greenwichského meridiánu (oficiálne sa označuje ako IRM - IERS Reference Meridian a pól ITRS je zároveň pól IRP - IERS Reference Pole), os +y je v smere meridiánu <span class="math inline">\(\Lambda = +270^{\odot}\)</span>. Súradnice okamžitého pólu sú zverejňované službou IERS na ich stránkach, rámcovo nadobúdajú hodnoty zlomkov uhlových sekúnd (približne <span class="math inline">\(0.5"\)</span>), čo zodpovedá pohybu pólu okolo jeho strednej polohy v smere rotácie Zeme po kružnici s variabilným polomerom v rozmedzí <span class="math inline">\(2.5 - 9.5 \, \mathrm{m}\)</span>. Súradnice vztiahnuté k strednému pólu zbaveného pohybu pólu nazývame <em>stredné</em> alebo <em>redukované</em>.</p>
+<p>Okamžité astronomické súradnice zredukujeme na stredné nasledovnými vzťahmi</p>
+<p><span class="math display">\[\Phi_s = \Phi + \Delta\Phi_P,\]</span> <span class="math display">\[\Lambda_s = \Lambda + \Delta\Lambda_P,\]</span></p>
+<p>kde <span class="math inline">\(\Delta\Phi_P, \Delta\Lambda_P\)</span> sú príslušné redukcie z okamžitého pólu na stredný v dôsledku pohybu pólu a ktoré vypočítame ako</p>
+<p><span class="math display">\[\Delta\Phi_P = -(x_p\cos\Lambda - y_p\sin\Lambda),\]</span> <span class="math display">\[\Delta\Lambda_P = -(x_p\sin\Lambda + y_p\cos\Lambda)\tan\Phi.\]</span></p>
+<p>Keďže súradnice pólu nepresiahnu hodnotu <span class="math inline">\(0.5"\)</span>, môžeme na pravej strane bez straty presnosti v prípade potreby zameniť okamžité súradnice za stredné a naopak (ak by sme chceli vykonať opačnú redukciu - zo stredných na okamžité astronomické zemepisné súradnice).</p>
+</section>
+<section id="redukcia-na-geoid---geoidické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-geoid---geoidické-zemepisné-súradnice">Redukcia na geoid - geoidické zemepisné súradnice</h3>
+<p>Astronomické zemepisné súradnice a azimut, ktoré sú výsledkom merania v teréne, sú vztiahnuté na lokálnu hladinovú plochu daného bodu. Nevzťahujú sa teda na nejakú spoločnú referenčnú plochu, akou je v geodézii geoid. S cieľom, aby sme mohli určené súradnice využiť na riešenie niektorých úloh geodézie, napr. na určenie priebehu geoidu, redukujeme ich na povrch geoidu pomocou korekcií <span class="math inline">\(\Delta\Phi_t, \Delta\Lambda_t\)</span>. Pre výsledné <em>geoidické</em> súradnice potom platí</p>
+<p><span class="math display">\[\Phi_g = \Phi + \Delta\Phi_t,\]</span> <span class="math display">\[\Lambda_g = \Lambda + \Delta\Lambda_t,\]</span></p>
+<p>kde pre redukcie platí</p>
+<p><span class="math display">\[\Delta\Phi_t = -0.0017"H\sin2\Phi,\]</span> <span class="math display">\[\Delta\Lambda_t = 0,\]</span></p>
+<p>pričom index <span class="math inline">\(t\)</span> označuje skutočnosť, že uvedené redukcie sú dôsledkom zakrivenia tiažnice medzi geoidom a hladinovou plochou stanoviska. Tiažnica je priestorovou krivkou, preto podlieha zakriveniu v smere meridiánu, prvého vertikálu (obe sú to krivosti) a aj v pozdĺžnom smere, teda torzii. Výsledkom redukcie sú tak súradnice, ktoré sú redukované na hladinovú plochu geoidu a zvislicu na povrchu geoidu (na ktorý sme sa dostali prechodom z pôvodnej hladinovej plochy pozdĺž tiažnice).</p>
+</section>
+<section id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice" class="level3">
+<h3 class="anchored" data-anchor-id="redukcia-na-elipsoid---elipsoidické-geodetické-zemepisné-súradnice">Redukcia na elipsoid - elipsoidické (geodetické) zemepisné súradnice</h3>
+<p>Pokiaľ máme k dispozícii zložky zvislicovej odchýlky, môžeme astronomické zemepisné súradnice redukovať na plochu a k normále zvoleného referenčného elipsoidu pomocou vzťahov</p>
+<p><span class="math display">\[\varphi = \Phi - \Delta\Phi_G = \Phi - \xi,\]</span> <span class="math display">\[\lambda = \Lambda - \Delta\Lambda_G = \Lambda - \eta\sec\Phi.\]</span></p>
+<p>Keďže zvislicová odchýlka bola predmetom určenia pomocou astronomického a GNSS merania, tento krok v rámci tejto úlohy vynechávame (keďže elipsoidické súradnice sme získali priamo meraním).</p>
+<p><span class="math display">\[=================================================\]</span> Pozn.</p>
+<p>Pri výpočte zvislicovej odchýlky by mali byť elipsoidické súradnice opravené o zakrivenie normálnej tiažnice v danom bode - tým sa poloha redukuje z normály k elipsoidu na normálnu zvislicu, t.j. dotyčnicu k normálnej tiažnici, pričom toto zakrivenie sa prejavuje len v smere meridiánu (normálna tiažnica je rovinná krivka s krivosťou len v meridiánovej rovine). Ide vlastne o normálnu zvislicovú odchýlku, ktorá má len meridiánovú zložku. Normálna tiažnica je v každom bode kolmá na hladinovú plochu konfokálneho elipsoidu.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
